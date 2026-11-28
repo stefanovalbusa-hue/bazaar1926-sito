@@ -312,3 +312,5 @@ body.off-shop .presto-menu { display: inline; }
 .gc-ghost { color: var(--verde); border-color: var(--verde); }
 .gc-cond { margin: 8px 0 0 20px; }
 @media (max-width: 800px) { .gc-hero-in, .gc-due, .gc-passi { grid-template-columns: 1fr; } .gc-hero h1 { font-size: 2.1rem; } }
+.gc-pag { background: var(--crema); border-left: 4px solid var(--oro); padding: 10px 14px; margin: 6px 0 4px; font-size: .95rem; }
+.gc-presto { display: inline-block; margin-left: 6px; color: var(--verde); font-style: italic; font-weight: 600; }

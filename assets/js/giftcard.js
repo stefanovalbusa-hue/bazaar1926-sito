@@ -1,6 +1,6 @@
 /* Bazaar dal 1926, pagina Gift card: richiesta via email (nessun dato salvato sul sito).
    Il cliente sceglie l'importo, si apre la sua posta con la richiesta pronta per commerciale@ressrl.eu;
-   il negozio risponde con il link di pagamento Nexi e, a pagamento ricevuto, manda la gift card per email. */
+   il cliente paga in negozio (contanti o carta; pagamento online coming soon) e riceve la gift card per email. */
 (function () {
   const IMPORTI = [25, 50, 75, 100, 150, 200];
   const MIN = 10, MAX = 1000;
@@ -67,7 +67,7 @@
     if (d.per) righe.push("Per chi è: " + d.per);
     righe.push("Mandare la Gift card a: " + (d.a === "lui" ? d.maildest + " (chi riceve il regalo)" : d.mail + " (a me)"));
     if (d.msg) righe.push("Messaggio sulla Gift card: " + d.msg);
-    righe.push("", "Attendo il link di pagamento Nexi. Grazie!", "", "(Richiesta dal sito bazaar1926.com/gift-card.html)");
+    righe.push("", "Passerò in negozio a pagare (contanti o carta). Grazie!", "", "(Richiesta dal sito bazaar1926.com/gift-card.html)");
     return righe.join("\n");
   }
 

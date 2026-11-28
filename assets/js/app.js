@@ -202,7 +202,7 @@ function bindProductCards(container, products) {
 }
 
 /* ---------- Pubblicazione: il sito resta offline finché non si pubblica dal gestionale ---------- */
-const SEZIONI = { storia: "La nostra storia", vetrine: "Vetrine \"In negozio adesso\"", negozio: "Il negozio (ingresso e orari)", shop: "Shop (catalogo dei capi)", acquisti: "Acquisti online (carrello e pagamento)", contatti: "Pagina contatti", giftcard: "Gift card (richiesta e pagamento con link Nexi)" };
+const SEZIONI = { storia: "La nostra storia", vetrine: "Vetrine \"In negozio adesso\"", negozio: "Il negozio (ingresso e orari)", shop: "Shop (catalogo dei capi)", acquisti: "Acquisti online (carrello e pagamento)", contatti: "Pagina contatti", giftcard: "Gift card (richiesta online, pagamento in negozio)" };
 function sitoOnline(d) {
   if (!d) return false;
   if (d.online === true) return true;
@@ -218,7 +218,7 @@ async function getSiteStatus() {
   if (_status) return _status;
   // Fuori da Claude (sito statico) non c'è il gestionale: il sito è visibile.
   // Sito pubblicato su bazaar1926.com: online, shop e acquisti spenti finche non si apre la vendita online
-  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: false, acquisti: false, giftcard: false } } });
+  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: false, acquisti: false, giftcard: true } } });
   _status = { managed: true, online: false, editor: false, doc: {} };
   try {
     const t = (p) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), 6000))]);
