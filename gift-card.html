@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift card · Bazaar dal 1926</title>
+  <meta name="description" content="Regala la Gift card di Bazaar dal 1926, il negozio di abbigliamento di Bosco Chiesanuova: scegli l'importo, paghi con un link sicuro Nexi e la ricevi via email.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="giftcard">
+  <div id="site-header"></div>
+
+  <section class="gc-hero">
+    <div class="wrap gc-hero-in">
+      <div>
+        <span class="kicker">1926 · 2026 · cento anni di Bazaar</span>
+        <h1>La Gift card di Bazaar</h1>
+        <p>Il regalo giusto quando non sai la taglia: un buono da spendere nel nostro negozio di Bosco Chiesanuova, tra abbigliamento uomo, donna, bambino, outdoor e calzature.</p>
+        <a class="btn" href="#richiesta">Scegli l'importo</a>
+      </div>
+      <div class="gc-card" aria-hidden="true">
+        <img src="assets/img/logo-100-anni.png" alt="">
+        <div class="gc-card-txt"><b>GIFT CARD</b><span>Bazaar dal 1926</span><em class="gc-card-imp">50,00 €</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title"><span class="kicker">Come funziona</span><h2>Quattro passaggi semplici</h2></div>
+      <div class="grid gc-passi">
+        <div class="panel"><span class="gc-n">1</span><h3>Scegli</h3><p>Scegli l'importo e scrivi i tuoi dati qui sotto. Puoi aggiungere il nome di chi riceve il regalo e un messaggio.</p></div>
+        <div class="panel"><span class="gc-n">2</span><h3>Paga</h3><p>Ti mandiamo per email il <b>link di pagamento sicuro Nexi</b>: paghi con la tua carta in pochi secondi. I dati della carta non arrivano mai a noi.</p></div>
+        <div class="panel"><span class="gc-n">3</span><h3>Ricevi</h3><p>A pagamento ricevuto ti mandiamo la <b>Gift card via email</b>, con il codice a barre e tutti i riferimenti del negozio: la puoi stampare o inoltrare.</p></div>
+        <div class="panel"><span class="gc-n">4</span><h3>Regala</h3><p>Basta mostrare il codice a barre alla cassa, anche dal telefono. Si usa <b>anche in più volte</b> fino a esaurimento del credito.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="richiesta">
+    <div class="wrap" style="display:block;max-width:860px">
+      <h2>Richiedi la tua Gift card</h2>
+      <form id="gc-form" class="gc-form" novalidate>
+        <fieldset>
+          <legend>Importo</legend>
+          <div class="gc-importi" role="radiogroup" aria-label="Importo della gift card"></div>
+          <label class="gc-altro">Oppure un altro importo (da 10 a 1.000 €)
+            <input id="gc-imp" type="number" inputmode="decimal" min="10" max="1000" step="1" placeholder="es. 80">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>I tuoi dati</legend>
+          <div class="gc-due">
+            <label>Nome e cognome *<input id="gc-nome" autocomplete="name" maxlength="80" required></label>
+            <label>Email *<input id="gc-mail" type="email" autocomplete="email" maxlength="120" required></label>
+          </div>
+          <label>Telefono (facoltativo)<input id="gc-tel" type="tel" autocomplete="tel" maxlength="30"></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Il regalo</legend>
+          <label>Per chi è (facoltativo)<input id="gc-per" maxlength="80" placeholder="es. per Giulia"></label>
+          <div class="gc-scelta" role="radiogroup" aria-label="A chi mandare la gift card">
+            <label><input type="radio" name="gc-a" value="me" checked> Mandatela a me</label>
+            <label><input type="radio" name="gc-a" value="lui"> Mandatela direttamente a chi la riceve</label>
+          </div>
+          <label id="gc-maildest-box" hidden>Email di chi riceve il regalo *<input id="gc-maildest" type="email" maxlength="120"></label>
+          <label>Messaggio da scrivere sulla Gift card (facoltativo, max 200 caratteri)<textarea id="gc-msg" maxlength="200" rows="3" placeholder="Buon compleanno!"></textarea></label>
+        </fieldset>
+
+        <label class="gc-privacy"><input type="checkbox" id="gc-ok"> Ho letto l'<a href="privacy.html#giftcard" target="_blank">informativa privacy</a>: i miei dati servono solo per preparare e mandare la Gift card.</label>
+
+        <p class="gc-errore" role="alert" hidden></p>
+        <div class="gc-riepilogo" aria-live="polite"></div>
+        <button type="submit" class="btn dark gc-invia">Invia la richiesta</button>
+        <p class="note">Premendo il tasto si apre il tuo programma di posta con la richiesta già scritta: basta premere <b>Invia</b>. Ti rispondiamo con il link di pagamento entro un giorno; siamo aperti tutti i giorni.</p>
+      </form>
+
+      <div id="gc-fatto" class="panel gc-fatto" hidden>
+        <h3>Ultimo passo: invia l'email</h3>
+        <p>Si è aperto il tuo programma di posta con la richiesta pronta: controlla e premi <b>Invia</b>.</p>
+        <p>Se non si è aperto niente, copia il testo qui sotto e mandalo a <a id="gc-mailto-link" href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a>, oppure chiamaci allo <a href="tel:+390457050167">045 7050167</a>.</p>
+        <textarea id="gc-testo" rows="12" readonly></textarea>
+        <p><button type="button" class="btn" id="gc-copia">Copia il testo</button> <button type="button" class="btn ghost gc-ghost" id="gc-rifai">Modifica la richiesta</button></p>
+      </div>
+
+      <h3 id="condizioni-gift" style="margin-top:40px">Condizioni della Gift card</h3>
+      <ul class="gc-cond">
+        <li>Si usa nel negozio Bazaar dal 1926, Piazza della Chiesa 43/44, Bosco Chiesanuova (VR).</li>
+        <li>È valida 12 mesi dalla data di emissione, scritta sulla Gift card.</li>
+        <li>Si può usare anche in più volte, fino a esaurimento del credito.</li>
+        <li>Viene emessa da RES S.r.l. solo dopo aver ricevuto il pagamento.</li>
+      </ul>
+      <!-- TODO: condizioni complete da far validare al consulente -->
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/giftcard.js"></script>
+</body>
+</html>

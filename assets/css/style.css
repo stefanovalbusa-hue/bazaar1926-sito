@@ -212,7 +212,8 @@ body.offline > *:not(#offline-splash):not(script) { display: none !important; }
 #offline-splash a { color: var(--oro-chiaro); }
 .solo-gestori { display: none; } body.gestore .solo-gestori { display: list-item; }
 body.off-storia [data-sez="storia"], body.off-vetrine [data-sez="vetrine"], body.off-shop [data-sez="shop"],
-body.off-contatti [data-sez="contatti"], body.off-acquisti [data-sez="acquisti"], body.off-negozio [data-sez="negozio"] { display: none !important; }
+body.off-contatti [data-sez="contatti"], body.off-acquisti [data-sez="acquisti"], body.off-negozio [data-sez="negozio"],
+body.off-giftcard [data-sez="giftcard"] { display: none !important; }
 body.off-acquisti .product .add { display: none !important; }
 
 /* Taglie nello shop: tutte visibili */
@@ -279,3 +280,35 @@ body.off-shop .presto-menu { display: inline; }
 .marche-altre span { display: block; font-family: "Playfair Display", Georgia, serif; color: var(--verde); font-size: 1.15rem; margin-bottom: 4px; }
 .marche-nota { text-align: center; color: var(--grigio); font-size: .75rem; margin-top: 18px; }
 @media (max-width: 600px) { .marche-loghi { grid-template-columns: repeat(2, 1fr); } .marche-loghi li { height: 84px; padding: 12px; } .marche-loghi img { max-height: 44px; } }
+
+/* Gift card */
+.gc-hero { background: linear-gradient(135deg, var(--verde-scuro), var(--verde) 60%, var(--verde-chiaro)); color: #fff; padding: 72px 0; }
+.gc-hero-in { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; }
+.gc-hero .kicker { color: var(--oro); letter-spacing: .3em; font-size: .75rem; font-weight: 600; text-transform: uppercase; }
+.gc-hero h1 { font-family: "Playfair Display", serif; font-size: 2.8rem; margin: 12px 0 16px; color: #fff; }
+.gc-hero p { opacity: .92; margin-bottom: 24px; max-width: 520px; }
+.gc-card { aspect-ratio: 1.586; border-radius: 16px; background: linear-gradient(140deg, var(--verde) 0%, var(--verde-scuro) 100%); border: 2px solid var(--oro);
+  box-shadow: 0 18px 40px rgba(0,0,0,.35), inset 0 0 0 6px rgba(212,180,82,.18); display: flex; align-items: center; gap: 18px; padding: 24px 28px; }
+.gc-card img { width: 38%; max-width: 150px; }
+.gc-card-txt { display: flex; flex-direction: column; color: var(--oro); }
+.gc-card-txt b { font-family: "Playfair Display", serif; letter-spacing: .25em; font-size: 1.3rem; }
+.gc-card-txt span { color: #fff; opacity: .85; font-size: .85rem; letter-spacing: .1em; margin-top: 4px; }
+.gc-card-txt em { font-style: normal; font-size: 2rem; font-weight: 700; margin-top: 14px; color: var(--oro-chiaro); }
+.gc-passi { grid-template-columns: repeat(4, 1fr); }
+.gc-n { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; background: var(--oro); color: var(--verde-scuro); font-weight: 700; align-items: center; justify-content: center; margin-bottom: 10px; }
+.gc-form fieldset { border: 1px solid var(--bordo); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 18px; background: #fff; }
+.gc-form legend { color: var(--verde); font-weight: 700; padding: 0 6px; }
+.gc-form label { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; font-size: .92rem; }
+.gc-form input:not([type=radio]):not([type=checkbox]), .gc-form textarea, .gc-fatto textarea { font: inherit; padding: 10px 12px; border: 1px solid var(--bordo); border-radius: var(--radius); background: #fff; width: 100%; box-sizing: border-box; }
+.gc-due { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+.gc-importi { display: flex; flex-wrap: wrap; gap: 10px; }
+.gc-imp-btn { font: inherit; font-weight: 600; padding: 12px 18px; border-radius: var(--radius); border: 1px solid var(--verde); background: #fff; color: var(--verde); cursor: pointer; min-width: 92px; }
+.gc-imp-btn[aria-checked="true"] { background: var(--verde); color: var(--oro); border-color: var(--oro); }
+.gc-scelta label, .gc-privacy { flex-direction: row !important; align-items: center; gap: 8px !important; }
+.gc-errore { color: #B23A3A; font-weight: 600; margin: 8px 0; }
+.gc-riepilogo { font-weight: 700; color: var(--verde); font-size: 1.1rem; margin: 8px 0 12px; }
+.gc-invia { font-size: 1rem; padding: 14px 32px; }
+.gc-fatto textarea { margin: 10px 0; font-family: monospace; font-size: .85rem; }
+.gc-ghost { color: var(--verde); border-color: var(--verde); }
+.gc-cond { margin: 8px 0 0 20px; }
+@media (max-width: 800px) { .gc-hero-in, .gc-due, .gc-passi { grid-template-columns: 1fr; } .gc-hero h1 { font-size: 2.1rem; } }

@@ -121,6 +121,7 @@ function renderChrome() {
           <span class="presto-menu"><a href="index.html#presto">Shop <em>coming soon</em></a></span>
           <span data-sez="storia">${link("index.html#storia", "La nostra storia", "storia")}</span>
           <a href="index.html#marche">Le marche</a>
+          <span data-sez="giftcard">${link("gift-card.html", "Gift card", "giftcard")}</span>
           <span data-sez="contatti">${link("contatti.html", "Contatti", "contatti")}</span>
         </nav>
         <a href="carrello.html" class="cart-btn" data-sez="acquisti">Carrello<span class="cart-count">0</span></a>
@@ -143,6 +144,7 @@ function renderChrome() {
           </ul></div>
           <div><h4>Informazioni</h4><ul>
             <li data-sez="acquisti"><a href="contatti.html#spedizioni">Spedizioni e resi</a></li>
+            <li data-sez="giftcard"><a href="gift-card.html">Gift card</a></li>
             <li><a href="privacy.html">Privacy e cookie</a></li>
             <li data-sez="acquisti"><a href="contatti.html#condizioni">Condizioni di vendita</a></li>
             
@@ -200,7 +202,7 @@ function bindProductCards(container, products) {
 }
 
 /* ---------- Pubblicazione: il sito resta offline finché non si pubblica dal gestionale ---------- */
-const SEZIONI = { storia: "La nostra storia", vetrine: "Vetrine \"In negozio adesso\"", negozio: "Il negozio (ingresso e orari)", shop: "Shop (catalogo dei capi)", acquisti: "Acquisti online (carrello e pagamento)", contatti: "Pagina contatti" };
+const SEZIONI = { storia: "La nostra storia", vetrine: "Vetrine \"In negozio adesso\"", negozio: "Il negozio (ingresso e orari)", shop: "Shop (catalogo dei capi)", acquisti: "Acquisti online (carrello e pagamento)", contatti: "Pagina contatti", giftcard: "Gift card (richiesta e pagamento con link Nexi)" };
 function sitoOnline(d) {
   if (!d) return false;
   if (d.online === true) return true;
@@ -216,7 +218,7 @@ async function getSiteStatus() {
   if (_status) return _status;
   // Fuori da Claude (sito statico) non c'è il gestionale: il sito è visibile.
   // Sito pubblicato su bazaar1926.com: online, shop e acquisti spenti finche non si apre la vendita online
-  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: false, acquisti: false } } });
+  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: false, acquisti: false, giftcard: false } } });
   _status = { managed: true, online: false, editor: false, doc: {} };
   try {
     const t = (p) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), 6000))]);
@@ -273,8 +275,9 @@ async function applySiteStatus() {
   if (!st.online) { splashOffline(d); return; }
   // Sito online: nascondi le sezioni spente
   Object.keys(SEZIONI).forEach((k) => { if (!sezioneAttiva(d, k)) document.body.classList.add("off-" + k); });
-  const paginaSez = { shop: "shop", carrello: "acquisti", contatti: "contatti" }[page];
-  if (paginaSez && !sezioneAttiva(d, paginaSez)) splashOffline(d, paginaSez === "contatti" ? "Pagina non ancora disponibile" : "Shop online: coming soon", "Tra pochi giorni potrai acquistare online i nostri capi.");
+  const paginaSez = { shop: "shop", carrello: "acquisti", contatti: "contatti", giftcard: "giftcard" }[page];
+  if (paginaSez && !sezioneAttiva(d, paginaSez)) splashOffline(d, paginaSez === "contatti" ? "Pagina non ancora disponibile" : paginaSez === "giftcard" ? "Gift card online: coming soon" : "Shop online: coming soon",
+    paginaSez === "giftcard" ? "Tra pochi giorni potrai regalare online la Gift card di Bazaar. Intanto la trovi in negozio." : "Tra pochi giorni potrai acquistare online i nostri capi.");
 }
 
 /* ---------- App desktop del gestionale ---------- */

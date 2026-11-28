@@ -1,0 +1,95 @@
+/* Bazaar dal 1926, pagina Gift card: richiesta via email (nessun dato salvato sul sito).
+   Il cliente sceglie l'importo, si apre la sua posta con la richiesta pronta per commerciale@ressrl.eu;
+   il negozio risponde con il link di pagamento Nexi e, a pagamento ricevuto, manda la gift card per email. */
+(function () {
+  const IMPORTI = [25, 50, 75, 100, 150, 200];
+  const MIN = 10, MAX = 1000;
+  const form = document.getElementById("gc-form");
+  if (!form) return;
+  const $ = (id) => document.getElementById(id);
+  const box = form.querySelector(".gc-importi");
+  const err = form.querySelector(".gc-errore");
+  const riep = form.querySelector(".gc-riepilogo");
+  const cardImp = document.querySelector(".gc-card-imp");
+  let scelto = 50;
+
+  box.innerHTML = IMPORTI.map((v) => `<button type="button" role="radio" class="gc-imp-btn" data-v="${v}" aria-checked="${v === scelto}">${euro(v)}</button>`).join("");
+
+  const pulisci = (s, n) => String(s || "").replace(/[\u0000-\u001f\u007f]/g, " ").replace(/\s+/g, " ").trim().slice(0, n);
+  const mailOk = (m) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m);
+
+  function importo() {
+    const libero = String($("gc-imp").value || "").replace(",", ".").trim();
+    if (libero !== "") return Math.round(Number(libero) * 100) / 100;
+    return scelto;
+  }
+  function aggiorna() {
+    const v = importo();
+    box.querySelectorAll(".gc-imp-btn").forEach((b) => b.setAttribute("aria-checked", String($("gc-imp").value === "" && +b.dataset.v === scelto)));
+    const ok = Number.isFinite(v) && v >= MIN && v <= MAX;
+    if (cardImp) cardImp.textContent = ok ? euro(v) : "—";
+    riep.textContent = ok ? "Gift card da " + euro(v) : "";
+  }
+  box.addEventListener("click", (e) => {
+    const b = e.target.closest(".gc-imp-btn"); if (!b) return;
+    scelto = +b.dataset.v; $("gc-imp").value = ""; aggiorna();
+  });
+  $("gc-imp").addEventListener("input", aggiorna);
+  form.querySelectorAll('input[name="gc-a"]').forEach((r) => r.addEventListener("change", () => {
+    $("gc-maildest-box").hidden = form.querySelector('input[name="gc-a"]:checked').value !== "lui";
+  }));
+
+  function dati() {
+    const a = form.querySelector('input[name="gc-a"]:checked').value;
+    return {
+      imp: importo(), nome: pulisci($("gc-nome").value, 80), mail: pulisci($("gc-mail").value, 120).toLowerCase(),
+      tel: pulisci($("gc-tel").value, 30), per: pulisci($("gc-per").value, 80), a,
+      maildest: pulisci($("gc-maildest").value, 120).toLowerCase(), msg: pulisci($("gc-msg").value, 200), ok: $("gc-ok").checked,
+    };
+  }
+  function controlla(d) {
+    if (!Number.isFinite(d.imp) || d.imp < MIN || d.imp > MAX) return "Scegli un importo da 10 € a 1.000 €.";
+    if (d.nome.length < 3) return "Scrivi nome e cognome.";
+    if (!mailOk(d.mail)) return "Controlla l'indirizzo email.";
+    if (d.a === "lui" && !mailOk(d.maildest)) return "Scrivi l'email di chi riceve il regalo.";
+    if (!d.ok) return "Spunta la casella dell'informativa privacy.";
+    return "";
+  }
+  function testo(d) {
+    const righe = [
+      "Buongiorno, vorrei acquistare una Gift card di Bazaar dal 1926.",
+      "",
+      "Importo: " + euro(d.imp),
+      "Nome e cognome: " + d.nome,
+      "Email: " + d.mail,
+    ];
+    if (d.tel) righe.push("Telefono: " + d.tel);
+    if (d.per) righe.push("Per chi è: " + d.per);
+    righe.push("Mandare la Gift card a: " + (d.a === "lui" ? d.maildest + " (chi riceve il regalo)" : d.mail + " (a me)"));
+    if (d.msg) righe.push("Messaggio sulla Gift card: " + d.msg);
+    righe.push("", "Attendo il link di pagamento Nexi. Grazie!", "", "(Richiesta dal sito bazaar1926.com/gift-card.html)");
+    return righe.join("\n");
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = dati(), msg = controlla(d);
+    err.hidden = !msg; err.textContent = msg;
+    if (msg) return;
+    const oggetto = "Richiesta Gift card " + euro(d.imp) + " - " + d.nome;
+    const corpo = testo(d);
+    const href = "mailto:" + SHOP.email + "?subject=" + encodeURIComponent(oggetto) + "&body=" + encodeURIComponent(corpo);
+    $("gc-testo").value = "A: " + SHOP.email + "\nOggetto: " + oggetto + "\n\n" + corpo;
+    $("gc-mailto-link").href = href;
+    form.hidden = true; $("gc-fatto").hidden = false;
+    $("gc-fatto").scrollIntoView({ behavior: "smooth", block: "start" });
+    window.location.href = href;
+  });
+  $("gc-rifai").addEventListener("click", () => { $("gc-fatto").hidden = true; form.hidden = false; });
+  $("gc-copia").addEventListener("click", async () => {
+    const t = $("gc-testo");
+    try { await navigator.clipboard.writeText(t.value); toast("Testo copiato"); }
+    catch { t.select(); toast("Testo selezionato: copialo con Ctrl+C"); }
+  });
+  aggiorna();
+})();
