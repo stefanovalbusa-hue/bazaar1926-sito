@@ -309,4 +309,8 @@ async function getDesktop() {
   return _desktop;
 }
 
-document.addEventListener("DOMContentLoaded", () => { renderChrome(); getDesktop(); applySiteStatus(); });
+/* Promo di Natale 2026: visibile fino al 24/12/2026 compreso, poi sparisce da sola */
+function applyPromo() {
+  if (Date.now() >= Date.parse("2026-12-25T00:00:00+01:00")) document.querySelectorAll("[data-promo=\"natale\"]").forEach((e) => e.remove());
+}
+document.addEventListener("DOMContentLoaded", () => { applyPromo(); renderChrome(); getDesktop(); applySiteStatus(); });

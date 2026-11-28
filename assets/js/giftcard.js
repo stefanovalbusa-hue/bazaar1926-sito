@@ -11,6 +11,10 @@
   const err = form.querySelector(".gc-errore");
   const riep = form.querySelector(".gc-riepilogo");
   const cardImp = document.querySelector(".gc-card-imp");
+  const bonusBox = form.querySelector(".gc-bonus");
+  const PROMO = { fine: Date.parse("2026-12-25T00:00:00+01:00"), valori: { 50: 60, 100: 120 } };
+  const promoAttiva = () => Date.now() < PROMO.fine;
+  const valoreBonus = (v) => (promoAttiva() && PROMO.valori[v]) || 0;
   let scelto = 50;
 
   box.innerHTML = IMPORTI.map((v) => `<button type="button" role="radio" class="gc-imp-btn" data-v="${v}" aria-checked="${v === scelto}">${euro(v)}</button>`).join("");
@@ -27,8 +31,12 @@
     const v = importo();
     box.querySelectorAll(".gc-imp-btn").forEach((b) => b.setAttribute("aria-checked", String($("gc-imp").value === "" && +b.dataset.v === scelto)));
     const ok = Number.isFinite(v) && v >= MIN && v <= MAX;
-    if (cardImp) cardImp.textContent = ok ? euro(v) : "—";
-    riep.textContent = ok ? "Gift card da " + euro(v) : "";
+    const vb = ok ? valoreBonus(v) : 0;
+    if (cardImp) cardImp.textContent = ok ? euro(vb || v) : "—";
+    riep.textContent = ok ? (vb ? "Paghi " + euro(v) + ", la Gift card vale " + euro(vb) : "Gift card da " + euro(v)) : "";
+    bonusBox.hidden = !(promoAttiva() && ok);
+    bonusBox.textContent = vb ? "🎁 Promo di Natale: con " + euro(v) + " la tua Gift card vale " + euro(vb) + " (pagamento in negozio entro il 24/12)."
+      : "🎁 Promo di Natale: scegli 50 € (vale 60 €) o 100 € (vale 120 €) e ricevi il 20% in più, pagando in negozio entro il 24/12.";
   }
   box.addEventListener("click", (e) => {
     const b = e.target.closest(".gc-imp-btn"); if (!b) return;
@@ -59,7 +67,7 @@
     const righe = [
       "Buongiorno, vorrei acquistare una Gift card di Bazaar dal 1926.",
       "",
-      "Importo: " + euro(d.imp),
+      "Importo: " + euro(d.imp) + (valoreBonus(d.imp) ? " (Promo di Natale: la Gift card vale " + euro(valoreBonus(d.imp)) + ")" : ""),
       "Nome e cognome: " + d.nome,
       "Email: " + d.mail,
     ];

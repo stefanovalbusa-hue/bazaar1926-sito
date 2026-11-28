@@ -314,3 +314,17 @@ body.off-shop .presto-menu { display: inline; }
 @media (max-width: 800px) { .gc-hero-in, .gc-due, .gc-passi { grid-template-columns: 1fr; } .gc-hero h1 { font-size: 2.1rem; } }
 .gc-pag { background: var(--crema); border-left: 4px solid var(--oro); padding: 10px 14px; margin: 6px 0 4px; font-size: .95rem; }
 .gc-presto { display: inline-block; margin-left: 6px; color: var(--verde); font-style: italic; font-weight: 600; }
+
+/* Promo di Natale 2026 */
+.promo-natale { margin: 0 0 22px; border: 2px solid var(--oro); border-radius: 10px; padding: 14px 16px 16px; background: rgba(255,255,255,.06); }
+.pn-tag { display: inline-block; background: #B23A3A; color: #fff; font-weight: 700; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 4px; margin-bottom: 10px; }
+.pn-due { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; font-size: .92rem; line-height: 1.45; }
+.pn-due b { display: block; color: var(--oro); font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; margin-bottom: 4px; }
+.pn-due strong { color: var(--oro-chiaro); }
+.gc-bonus { background: #fff6dc; border: 1px solid var(--oro); color: var(--verde-scuro); border-radius: var(--radius); padding: 10px 14px; margin: 6px 0; font-weight: 600; }
+.promo-home { background: linear-gradient(135deg, var(--verde-scuro), var(--verde)); color: #fff; text-align: center; padding: 56px 0; border-top: 3px solid var(--oro); border-bottom: 3px solid var(--oro); }
+.promo-home .kicker { color: var(--oro); letter-spacing: .3em; font-size: .75rem; font-weight: 600; text-transform: uppercase; }
+.promo-home h2 { font-family: "Playfair Display", Georgia, serif; font-size: 2.2rem; margin: 12px 0; color: #fff; }
+.promo-home h2 em { color: var(--oro); font-style: normal; }
+.promo-home p { max-width: 720px; margin: 0 auto 22px; opacity: .92; }
+@media (max-width: 800px) { .pn-due { grid-template-columns: 1fr; } .promo-home h2 { font-size: 1.6rem; } }
