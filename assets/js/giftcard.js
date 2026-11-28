@@ -28,14 +28,14 @@
     if (!online || !pagBox) return;
     pagBox.hidden = false;
     form.querySelector(".gc-presto")?.remove();
-    form.querySelector(".gc-pag").innerHTML = "<b>Pagamento:</b> online con carta (pagina sicura Nexi) oppure in negozio, in contanti o con carta.";
+    form.querySelector(".gc-pag").textContent = "Puoi pagare subito con la carta, sulla pagina sicura di Nexi, oppure in negozio, in contanti o con carta.";
     aggiornaTasto(); aggiorna();
   }
   const modo = () => (online && form.querySelector('input[name="gc-modo"]:checked')?.value) || "negozio";
   function aggiornaTasto() {
     const b = form.querySelector(".gc-invia"), nota = form.querySelector(".gc-nota-invio");
-    if (modo() === "carta") { b.textContent = "Paga ora con carta"; if (nota) nota.textContent = "Ti portiamo sulla pagina di pagamento sicura di Nexi: i dati della carta non arrivano mai a noi. Dopo il pagamento ti mandiamo la Gift card via email entro un giorno."; }
-    else { b.textContent = "Invia la richiesta"; if (nota) nota.innerHTML = "Premendo il tasto si apre il tuo programma di posta con la richiesta già scritta: basta premere <b>Invia</b>. Ti rispondiamo entro un giorno per confermare; poi passi in negozio a pagare, siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00."; }
+    if (modo() === "carta") { b.textContent = "Paga ora con carta"; if (nota) nota.textContent = "Ti portiamo sulla pagina di pagamento di Nexi: i dati della carta li vede solo Nexi. Dopo il pagamento ti mandiamo la Gift card per email entro un giorno."; }
+    else { b.textContent = "Invia la richiesta"; if (nota) nota.textContent = "Il tasto apre il tuo programma di posta con la richiesta già scritta: ti basta premere Invia. Ti rispondiamo entro un giorno, poi passi in negozio a pagare (siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00)."; }
   }
   form.addEventListener("change", (e) => { if (e.target.name === "gc-modo") { aggiornaTasto(); aggiorna(); } });
   async function pagaConCarta(d) {
