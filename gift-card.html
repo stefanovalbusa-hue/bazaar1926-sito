@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Gift card · Bazaar dal 1926</title>
   <meta name="description" content="Regala la Gift card di Bazaar dal 1926, il negozio di abbigliamento di Bosco Chiesanuova: scegli l'importo, paghi in negozio e la ricevi via email.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self' https://ecommerce.nexi.it https://int-ecommerce.nexi.it; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -83,9 +83,13 @@
         <p class="gc-errore" role="alert" hidden></p>
         <div class="gc-bonus" hidden></div>
         <div class="gc-pag"><b>Pagamento:</b> in negozio, in contanti o con carta (bancomat e carte di credito). <span class="gc-presto">Pagamento online: coming soon</span></div>
+        <div class="gc-modo" role="radiogroup" aria-label="Come vuoi pagare" hidden>
+          <label><input type="radio" name="gc-modo" value="carta" checked> Paga ora con carta (pagina sicura Nexi)</label>
+          <label><input type="radio" name="gc-modo" value="negozio"> Pago in negozio</label>
+        </div>
         <div class="gc-riepilogo" aria-live="polite"></div>
         <button type="submit" class="btn dark gc-invia">Invia la richiesta</button>
-        <p class="note">Premendo il tasto si apre il tuo programma di posta con la richiesta già scritta: basta premere <b>Invia</b>. Ti rispondiamo entro un giorno per confermare; poi passi in negozio a pagare, siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00.</p>
+        <p class="note gc-nota-invio">Premendo il tasto si apre il tuo programma di posta con la richiesta già scritta: basta premere <b>Invia</b>. Ti rispondiamo entro un giorno per confermare; poi passi in negozio a pagare, siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00.</p>
       </form>
 
       <div id="gc-fatto" class="panel gc-fatto" hidden>

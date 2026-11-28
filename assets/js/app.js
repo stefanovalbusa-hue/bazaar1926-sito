@@ -12,6 +12,9 @@ const SHOP = {
   instagramHandle: "@bazaar_abbigliamento_dal_1926",
   spedizioneGratisDa: 99,
   costoSpedizione: 7.9,
+  // Pagamento online con Nexi (servizio Cloudflare). Spento finche non arrivano le chiavi Nexi:
+  // all attivazione Claude imposta url e attivi:true e aggiorna la CSP di gift-card.html.
+  pagamenti: { url: "", attivi: false },
 };
 
 const CART_KEY = "bazaar1926_cart";

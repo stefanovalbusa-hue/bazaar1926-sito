@@ -16,6 +16,43 @@
   const promoAttiva = () => Date.now() < PROMO.fine;
   const valoreBonus = (v) => (promoAttiva() && PROMO.valori[v]) || 0;
   let scelto = 50;
+  let online = false; // diventa true solo se il servizio pagamenti risponde "attivi"
+  const pagBox = form.querySelector(".gc-modo");
+  async function controllaOnline() {
+    const P = (typeof SHOP !== "undefined" && SHOP.pagamenti) || {};
+    if (!P.attivi || !/^https:\/\//.test(P.url || "")) return;
+    try {
+      const r = await fetch(P.url.replace(/\/$/, "") + "/stato", { cache: "no-store" });
+      online = r.ok && (await r.json()).attivi === true;
+    } catch { online = false; }
+    if (!online || !pagBox) return;
+    pagBox.hidden = false;
+    form.querySelector(".gc-presto")?.remove();
+    form.querySelector(".gc-pag").innerHTML = "<b>Pagamento:</b> online con carta (pagina sicura Nexi) oppure in negozio, in contanti o con carta.";
+    aggiornaTasto(); aggiorna();
+  }
+  const modo = () => (online && form.querySelector('input[name="gc-modo"]:checked')?.value) || "negozio";
+  function aggiornaTasto() {
+    const b = form.querySelector(".gc-invia"), nota = form.querySelector(".gc-nota-invio");
+    if (modo() === "carta") { b.textContent = "Paga ora con carta"; if (nota) nota.textContent = "Ti portiamo sulla pagina di pagamento sicura di Nexi: i dati della carta non arrivano mai a noi. Dopo il pagamento ti mandiamo la Gift card via email entro un giorno."; }
+    else { b.textContent = "Invia la richiesta"; if (nota) nota.innerHTML = "Premendo il tasto si apre il tuo programma di posta con la richiesta già scritta: basta premere <b>Invia</b>. Ti rispondiamo entro un giorno per confermare; poi passi in negozio a pagare, siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00."; }
+  }
+  form.addEventListener("change", (e) => { if (e.target.name === "gc-modo") { aggiornaTasto(); aggiorna(); } });
+  async function pagaConCarta(d) {
+    const b = form.querySelector(".gc-invia"); b.disabled = true; b.textContent = "Un attimo...";
+    try {
+      const r = await fetch(SHOP.pagamenti.url.replace(/\/$/, "") + "/giftcard/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ importo: d.imp, nome: d.nome, mail: d.mail, tel: d.tel, per: d.per, a: d.a, maildest: d.maildest, msg: d.msg, privacy: d.ok }) });
+      const j = await r.json();
+      if (!r.ok || !j.action || !j.campi) throw new Error(j.errore || "Pagamento non disponibile");
+      const f = document.createElement("form"); f.method = "POST"; f.action = j.action;
+      Object.entries(j.campi).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
+      document.body.appendChild(f); f.submit();
+    } catch (e) {
+      err.hidden = false; err.textContent = "Il pagamento online non è disponibile in questo momento (" + e.message + "). Puoi inviare la richiesta e pagare in negozio.";
+      b.disabled = false; aggiornaTasto();
+    }
+  }
 
   box.innerHTML = IMPORTI.map((v) => `<button type="button" role="radio" class="gc-imp-btn" data-v="${v}" aria-checked="${v === scelto}">${euro(v)}</button>`).join("");
 
@@ -35,8 +72,9 @@
     if (cardImp) cardImp.textContent = ok ? euro(vb || v) : "—";
     riep.textContent = ok ? (vb ? "Paghi " + euro(v) + ", la Gift card vale " + euro(vb) : "Gift card da " + euro(v)) : "";
     bonusBox.hidden = !(promoAttiva() && ok);
-    bonusBox.textContent = vb ? "🎁 Promo di Natale: con " + euro(v) + " la tua Gift card vale " + euro(vb) + " (pagamento in negozio entro il 24/12)."
-      : "🎁 Promo di Natale: scegli 50 € (vale 60 €) o 100 € (vale 120 €) e ricevi il 20% in più, pagando in negozio entro il 24/12.";
+    const dove = modo() === "carta" ? "pagando entro il 24/12" : "pagamento in negozio entro il 24/12";
+    bonusBox.textContent = vb ? "🎁 Promo di Natale: con " + euro(v) + " la tua Gift card vale " + euro(vb) + " (" + dove + ")."
+      : "🎁 Promo di Natale: scegli 50 € (vale 60 €) o 100 € (vale 120 €) e ricevi il 20% in più, " + dove + ".";
   }
   box.addEventListener("click", (e) => {
     const b = e.target.closest(".gc-imp-btn"); if (!b) return;
@@ -84,6 +122,7 @@
     const d = dati(), msg = controlla(d);
     err.hidden = !msg; err.textContent = msg;
     if (msg) return;
+    if (modo() === "carta") { pagaConCarta(d); return; }
     const oggetto = "Richiesta Gift card " + euro(d.imp) + " - " + d.nome;
     const corpo = testo(d);
     const href = "mailto:" + SHOP.email + "?subject=" + encodeURIComponent(oggetto) + "&body=" + encodeURIComponent(corpo);
@@ -100,4 +139,5 @@
     catch { t.select(); toast("Testo selezionato: copialo con Ctrl+C"); }
   });
   aggiorna();
+  controllaOnline();
 })();

@@ -23,6 +23,16 @@
   <script>
     // Nexi rimanda qui con ?esito=OK|KO&codTrans=... (l'esito definitivo è quello ricevuto lato server su urlpost)
     const q = new URLSearchParams(location.search);
+    if (q.get("tipo") === "gift") {
+      const okG = q.get("esito") === "OK", ann = q.get("annullato") === "1";
+      document.querySelector(".kicker").textContent = "Gift card";
+      document.getElementById("titolo").textContent = okG ? "Grazie! Pagamento ricevuto" : ann ? "Pagamento annullato" : "Pagamento non riuscito";
+      document.getElementById("msg").textContent = okG
+        ? "Il pagamento della Gift card è andato a buon fine (codice " + (q.get("codTrans") || "") + "). Nexi ti manda la ricevuta; noi ti mandiamo la Gift card via email entro un giorno. Per qualsiasi cosa: 045 7050167."
+        : ann ? "Hai annullato il pagamento: nessun addebito. Puoi riprovare o pagare in negozio."
+        : "Il pagamento non è stato completato e non ti è stato addebitato nulla. Puoi riprovare o pagare in negozio, oppure chiamarci allo 045 7050167.";
+      const a = document.querySelector("a.btn.dark"); a.href = "gift-card.html"; a.textContent = "Torna alla Gift card";
+    } else {
     const ok = q.get("esito") === "OK";
     const annullato = q.get("annullato") === "1";
     document.getElementById("titolo").textContent = ok ? "Grazie per il tuo ordine!" : annullato ? "Pagamento annullato" : "Pagamento non riuscito";
@@ -31,6 +41,7 @@
       : annullato ? "Hai annullato il pagamento: il carrello è ancora disponibile."
       : "Il pagamento non è stato completato. Puoi riprovare dal carrello o contattarci al 045 7050167.";
     if (ok) { try { localStorage.removeItem(CART_KEY); } catch {} }
+    }
   </script>
 </body>
 </html>

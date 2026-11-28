@@ -328,3 +328,5 @@ body.off-shop .presto-menu { display: inline; }
 .promo-home h2 em { color: var(--oro); font-style: normal; }
 .promo-home p { max-width: 720px; margin: 0 auto 22px; opacity: .92; }
 @media (max-width: 800px) { .pn-due { grid-template-columns: 1fr; } .promo-home h2 { font-size: 1.6rem; } }
+.gc-modo { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0; font-weight: 600; color: var(--verde); }
+.gc-modo label { display: flex; gap: 8px; align-items: center; }
