@@ -242,6 +242,9 @@ body.off-acquisti .product .add { display: none !important; }
 .orari-box h3 { color: var(--verde); font-size: 1.15rem; margin-bottom: 6px; }
 .orari-box p { margin: 0 0 4px; }
 .contatti-foto { max-width: 340px; margin-top: 32px; }
+.ingressi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 32px; }
+.ingressi .foto-ingresso { max-width: none; }
+.ingressi .foto-ingresso img { aspect-ratio: 3 / 2; object-fit: cover; }
 @media (max-width: 800px) { .negozio .wrap { grid-template-columns: 1fr; gap: 24px; } .foto-ingresso { max-width: 380px; } }
 
 /* Shop online: coming soon (visibile ai clienti solo quando lo shop e' spento) */
