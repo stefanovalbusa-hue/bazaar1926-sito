@@ -12,7 +12,7 @@
   const riep = form.querySelector(".gc-riepilogo");
   const cardImp = document.querySelector(".gc-card-imp");
   const bonusBox = form.querySelector(".gc-bonus");
-  const PROMO = { fine: Date.parse("2026-12-25T00:00:00+01:00"), valori: { 50: 60, 100: 120 } };
+  const PROMO = { fine: 0, valori: {} }; // Promo di Natale tolta il 29/11/2026 (decisione della direzione): la Gift card vale quanto si paga
   const promoAttiva = () => Date.now() < PROMO.fine;
   const valoreBonus = (v) => (promoAttiva() && PROMO.valori[v]) || 0;
   let scelto = 50;
