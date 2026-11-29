@@ -72,6 +72,7 @@
     if (cardImp) cardImp.textContent = ok ? euro(vb || v) : "—";
     riep.textContent = ok ? (vb ? "Paghi " + euro(v) + ", la Gift card vale " + euro(vb) : "Gift card da " + euro(v)) : "";
     bonusBox.hidden = !(promoAttiva() && ok);
+    if (!promoAttiva()) { bonusBox.textContent = ""; return; } // nessuna promo attiva: niente testo, nemmeno nascosto
     const dove = modo() === "carta" ? "pagando entro il 24/12" : "pagamento in negozio entro il 24/12";
     bonusBox.textContent = vb ? "🎁 Promo di Natale: con " + euro(v) + " la tua Gift card vale " + euro(vb) + " (" + dove + ")."
       : "🎁 Promo di Natale: scegli 50 € (vale 60 €) o 100 € (vale 120 €) e ricevi il 20% in più, " + dove + ".";
