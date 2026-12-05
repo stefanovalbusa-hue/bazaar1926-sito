@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tessera cliente · Bazaar dal 1926</title>
+  <meta name="description" content="Registrati come cliente di Bazaar dal 1926 a Bosco Chiesanuova: ricevi la tua tessera su WhatsApp e, se vuoi, gli auguri e le novità del negozio.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="tessera">
+  <div id="site-header"></div>
+
+  <section class="gc-hero">
+    <div class="wrap gc-hero-in">
+      <div>
+        <span class="kicker">1926 · 2026 · cento anni di Bazaar</span>
+        <h1>La tessera cliente di Bazaar</h1>
+        <p>Registrati in un minuto: ti mandiamo la tessera su WhatsApp. In cassa la mostri dal telefono e ritroviamo i tuoi acquisti, le tue taglie e le marche che preferisci.</p>
+        <a class="btn" href="#registrazione">Registrati</a>
+      </div>
+      <div class="gc-card" aria-hidden="true">
+        <img src="assets/img/logo-100-anni.png" alt="">
+        <div class="gc-card-txt"><b>TESSERA</b><span>Bazaar dal 1926</span><em class="rg-card-nome">Il tuo nome</em></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-title"><span class="kicker">Come funziona</span><h2>Dalla registrazione alla cassa</h2></div>
+      <div class="grid gc-passi">
+        <div class="panel"><span class="gc-n">1</span><h3>Registrati</h3><p>Scrivi i tuoi dati qui sotto. Il cellulare serve per mandarti la tessera su WhatsApp.</p></div>
+        <div class="panel"><span class="gc-n">2</span><h3>Invia</h3><p>Il tasto apre la tua posta con la registrazione già scritta: ti basta premere Invia.</p></div>
+        <div class="panel"><span class="gc-n">3</span><h3>Ricevi</h3><p>Entro un giorno ti mandiamo su WhatsApp la tessera con il tuo numero e il codice a barre.</p></div>
+        <div class="panel"><span class="gc-n">4</span><h3>Usala</h3><p>Mostrala in cassa, anche dal telefono, a ogni acquisto. Se vuoi, ti facciamo gli auguri e ti avvisiamo delle novità.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="registrazione">
+    <div class="wrap" style="display:block;max-width:860px">
+      <h2>Registrati come cliente</h2>
+      <form id="rg-form" class="gc-form" novalidate>
+        <fieldset>
+          <legend>I tuoi dati</legend>
+          <div class="gc-due">
+            <label>Nome *<input id="rg-nome" autocomplete="given-name" maxlength="40" required></label>
+            <label>Cognome *<input id="rg-cognome" autocomplete="family-name" maxlength="40" required></label>
+          </div>
+          <div class="gc-due">
+            <label>Cellulare (per WhatsApp) *<input id="rg-cell" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="es. 347 1234567" required></label>
+            <label>Email (facoltativa)<input id="rg-mail" type="email" autocomplete="email" maxlength="120"></label>
+          </div>
+          <div class="gc-due">
+            <label>Data di nascita (facoltativa, per gli auguri)<input id="rg-nascita" type="date" autocomplete="bday" min="1900-01-01"></label>
+            <label>Comune (facoltativo)<input id="rg-comune" autocomplete="address-level2" maxlength="60"></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Hai una gift card Bazaar? (facoltativo)</legend>
+          <label>Codice della gift card<input id="rg-gift" maxlength="16" autocomplete="off" placeholder="es. GC1234567890" style="text-transform:uppercase"></label>
+          <p class="note">La tua gift card diventa anche la tua tessera fedeltà: mostrandola in cassa ti riconosciamo anche quando il credito è finito. Il credito resta com'è.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Messaggi del negozio (facoltativo)</legend>
+          <label class="gc-privacy"><input type="checkbox" id="rg-wa"> Sì, voglio ricevere su WhatsApp gli auguri di compleanno, le novità nella mia taglia e le promozioni di Bazaar dal 1926. Posso dire STOP quando voglio.</label>
+          <p class="note">Anche senza questa spunta ti mandiamo la tessera: è un messaggio di servizio.</p>
+        </fieldset>
+
+        <label class="gc-privacy"><input type="checkbox" id="rg-ok"> Ho letto l'<a href="privacy.html#tessera" target="_blank">informativa privacy</a> e ho almeno 14 anni.</label>
+
+        <p class="gc-errore" role="alert" hidden></p>
+        <button type="submit" class="btn dark">Invia la registrazione</button>
+        <p class="note">Il tasto apre il tuo programma di posta con la registrazione già scritta: ti basta premere Invia. Il sito non salva nessun dato.</p>
+      </form>
+
+      <div id="rg-fatto" class="panel gc-fatto" hidden>
+        <h3>Ultimo passo: invia l'email</h3>
+        <p>Si è aperto il tuo programma di posta con la registrazione pronta: controlla e premi <b>Invia</b>. Entro un giorno ti arriva la tessera su WhatsApp.</p>
+        <p>Se non si è aperto niente, copia il testo qui sotto e mandalo a <a id="rg-mailto-link" href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a>, oppure passa in negozio: ti registriamo noi in cassa.</p>
+        <textarea id="rg-testo" rows="14" readonly></textarea>
+        <p><button type="button" class="btn" id="rg-copia">Copia il testo</button> <button type="button" class="btn ghost gc-ghost" id="rg-rifai">Modifica i dati</button></p>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/registrati.js"></script>
+</body>
+</html>

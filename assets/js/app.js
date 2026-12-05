@@ -125,6 +125,7 @@ function renderChrome() {
           <span data-sez="storia">${link("index.html#storia", "La nostra storia", "storia")}</span>
           <a href="index.html#marche">Le marche</a>
           <span data-sez="giftcard">${link("gift-card.html", "Gift card", "giftcard")}</span>
+          ${link("registrati.html", "Tessera", "tessera")}
           <span data-sez="contatti">${link("contatti.html", "Contatti", "contatti")}</span>
         </nav>
         <a href="carrello.html" class="cart-btn" data-sez="acquisti">Carrello<span class="cart-count">0</span></a>
@@ -148,6 +149,7 @@ function renderChrome() {
           <div><h4>Informazioni</h4><ul>
             <li data-sez="acquisti"><a href="contatti.html#spedizioni">Spedizioni e resi</a></li>
             <li data-sez="giftcard"><a href="gift-card.html">Gift card</a></li>
+            <li><a href="registrati.html">Tessera cliente</a></li>
             <li><a href="privacy.html">Privacy e cookie</a></li>
             <li data-sez="acquisti"><a href="contatti.html#condizioni">Condizioni di vendita</a></li>
             
