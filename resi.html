@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resi, cambio taglia e recesso · Bazaar dal 1926</title>
+  <meta name="description" content="Politica di reso, cambio taglia e diritto di recesso per gli acquisti online su bazaar1926.com.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .resi-tab { width: 100%; border-collapse: collapse; margin: 8px 0 16px; font-size: .95rem; background: #fff; }
+    .resi-tab th, .resi-tab td { border: 1px solid var(--bordo); padding: 9px 12px; text-align: left; vertical-align: top; }
+    .resi-tab th { background: #f4f1ea; color: var(--verde); }
+    .testo-legale ul { margin: 0 0 12px 20px; }
+    .testo-legale li { margin-bottom: 6px; }
+    .recedi-box { border: 2px solid var(--verde); border-radius: var(--radius); padding: 20px 22px; margin: 18px 0 24px; background: #fff; }
+    .recedi-box .btn { margin-top: 6px; }
+    .re-errore { color: #a12a2a; font-weight: 600; margin: 8px 0; }
+    .re-fatto { background: #eef6ef; border: 1px solid #b7d8bd; border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; }
+    .re-scelta label { flex-direction: row !important; align-items: center; gap: 8px !important; }
+    #recedi [hidden] { display: none !important; }
+    .modulo-tipo { background: #fff; border: 1px dashed var(--bordo); border-radius: var(--radius); padding: 14px 18px; }
+  </style>
+</head>
+<body data-page="resi">
+  <div id="site-header"></div>
+
+  <section class="story">
+    <div class="wrap testo-legale" style="display:block;max-width:860px">
+      <span class="kicker" style="color:var(--oro);letter-spacing:.3em;font-size:.75rem;font-weight:600;text-transform:uppercase">Acquisti online</span>
+      <h2>Reso, cambio taglia e diritto di recesso</h2>
+      <p class="note">Ultimo aggiornamento: 6 dicembre 2026. Vale solo per gli acquisti fatti online su bazaar1926.com; per gli acquisti in negozio valgono le condizioni esposte in negozio.</p>
+
+      <p>Da cento anni la famiglia Valbusa veste Bosco Chiesanuova. Vogliamo che anche chi acquista online da Bazaar si senta come in negozio: se un capo non va bene, lo cambiamo o ti rimborsiamo, senza complicazioni.</p>
+
+      <div class="recedi-box" id="recedi">
+        <h3 style="margin-top:0">Recedi dal contratto</h3>
+        <p>Vuoi restituire uno o più capi acquistati online? Premi il tasto, compila il modulo e la richiesta parte già pronta dal tuo programma di posta. Entro un giorno lavorativo ti confermiamo per email il ricevimento, con data e numero di pratica.</p>
+        <button type="button" class="btn dark" id="re-apri">Recedi dal contratto</button>
+        <form id="re-form" class="gc-form" novalidate hidden style="margin-top:16px">
+          <fieldset>
+            <legend>I tuoi dati</legend>
+            <label>Nome e cognome *<input id="re-nome" maxlength="80" autocomplete="name" required></label>
+            <label>Email *<input id="re-email" type="email" maxlength="120" autocomplete="email" required></label>
+            <label>Telefono (facoltativo)<input id="re-tel" type="tel" maxlength="30" autocomplete="tel"></label>
+            <label>Indirizzo (facoltativo)<input id="re-ind" maxlength="160" autocomplete="street-address"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Il tuo ordine</legend>
+            <label>Numero d'ordine *<input id="re-ordine" maxlength="40" required></label>
+            <label>Data dell'ordine (facoltativa)<input id="re-data-ord" type="date"></label>
+            <label>Data di ricevimento (facoltativa)<input id="re-data-ric" type="date"></label>
+            <label>Articoli da restituire (nome, taglia, quantità) *<textarea id="re-articoli" rows="3" maxlength="600" required></textarea></label>
+          </fieldset>
+          <fieldset class="re-scelta">
+            <legend>Cosa preferisci</legend>
+            <label><input type="radio" name="re-tipo" value="rimborso" checked> Rimborso con lo stesso mezzo di pagamento</label>
+            <label><input type="radio" name="re-tipo" value="cambio"> Cambio taglia o colore</label>
+            <label id="re-cambio-box" hidden>Taglia o colore che desideri<input id="re-cambio" maxlength="120"></label>
+            <label>Motivo (facoltativo, ci aiuta a migliorare)<textarea id="re-motivo" rows="2" maxlength="300"></textarea></label>
+          </fieldset>
+          <p class="re-errore" hidden></p>
+          <button type="submit" class="btn dark">Invia la richiesta di recesso</button>
+          <p class="note">Il tasto apre il tuo programma di posta con la richiesta già scritta per commerciale@ressrl.eu: ti basta premere Invia. Il sito non salva nessun dato.</p>
+          <div class="re-fatto" hidden></div>
+        </form>
+      </div>
+
+      <h3>1. Chi è il venditore</h3>
+      <p>RES S.r.l. (negozio Bazaar dal 1926), Piazza della Chiesa 43/44, 37021 Bosco Chiesanuova (VR) · P.IVA 03512420237 · email <a href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a> · tel. <a href="tel:+390457050167">045 7050167</a>.</p>
+
+      <h3>2. Il tuo diritto di recesso</h3>
+      <p>La legge (artt. 52-59 del Codice del Consumo, D.Lgs. 206/2005, come modificato dal D.Lgs. 209/2025) ti dà <b>14 giorni</b> per recedere dall'acquisto senza indicare alcun motivo. Bazaar ti concede <b>15 giorni</b>, che decorrono dal giorno in cui tu, o una persona da te indicata diversa dal corriere, ricevi la merce. Se l'ordine arriva in più colli, i giorni decorrono dalla consegna dell'ultimo.</p>
+      <p>Puoi comunicarci che vuoi recedere in uno di questi modi:</p>
+      <ul>
+        <li><b>Online:</b> con il tasto <a href="#recedi">Recedi dal contratto</a> in cima a questa pagina.</li>
+        <li><b>Email:</b> scrivi a <a href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a> indicando nome, numero d'ordine e articoli da restituire.</li>
+        <li><b>Modulo tipo:</b> puoi usare il <a href="#modulo">modulo</a> riportato in fondo a questa pagina, ma non sei obbligato.</li>
+      </ul>
+      <p>Indicare il motivo del reso è <b>facoltativo</b>: se ce lo dici ci aiuti a migliorare, ma non è una condizione per il rimborso.</p>
+      <p>Ti chiediamo di avvisarci prima di spedire, così ti mandiamo l'etichetta di reso. Se però spedisci la merce entro il termine senza averci scritto, consideriamo il pacco stesso come comunicazione di recesso: il reso viene gestito e rimborsato normalmente.</p>
+
+      <h3>3. Come restituire la merce</h3>
+      <p>Rispediscici gli articoli <b>entro 14 giorni</b> dal giorno in cui ci hai comunicato il recesso.</p>
+      <table class="resi-tab">
+        <tr><th>Caso</th><th>Spese di restituzione</th></tr>
+        <tr><td>Consegna in Italia, articoli con sconto inferiore al 50%, prima richiesta sull'ordine</td><td><b>Gratuite</b>, a carico di Bazaar</td></tr>
+        <tr><td>Articoli con sconto pari o superiore al 50%</td><td>A carico del cliente</td></tr>
+        <tr><td>Consegne fuori dall'Italia</td><td>A carico del cliente</td></tr>
+        <tr><td>Seconda richiesta e successive sullo stesso ordine</td><td>A carico del cliente</td></tr>
+      </table>
+      <p>Quando le spese sono a carico del cliente, il costo è di 7,90 € con il nostro corriere convenzionato, oppure puoi usare un corriere di tua scelta. Puoi anche riportare i capi di persona in negozio a Bosco Chiesanuova, senza alcuna spesa: siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00.</p>
+      <p><b>Condizioni del capo.</b> Puoi provare il capo come faresti in camerino. Ti chiediamo di restituirlo non lavato, senza macchie né profumi, possibilmente con il cartellino attaccato e nella confezione originale. Se il capo è stato usato oltre la semplice prova, il recesso resta valido, ma possiamo trattenere dal rimborso una somma pari alla reale perdita di valore del capo. In quel caso ti mandiamo foto e spiegazione dell'importo.</p>
+      <p><b>Articoli esclusi.</b> Intimo, costumi da bagno e altri articoli consegnati sigillati per motivi igienici non possono essere restituiti solo se il sigillo è stato aperto dopo la consegna (art. 59, lett. e, Codice del Consumo). Gli articoli in saldo o in promozione <b>non</b> sono esclusi dal recesso.</p>
+
+      <h3>4. Rimborso</h3>
+      <ul>
+        <li>Ti rimborsiamo <b>entro 14 giorni</b> dal giorno in cui ci hai comunicato il recesso. Possiamo attendere di ricevere la merce o la prova che l'hai spedita, se arriva prima.</li>
+        <li>Restituiamo <b>tutto quanto hai pagato</b>: prezzo degli articoli, spese di consegna standard e, se hai pagato in contrassegno, la relativa commissione. Se avevi scelto una consegna più costosa di quella standard (es. express), rimborsiamo solo il costo della consegna standard.</li>
+        <li>Il rimborso avviene con lo <b>stesso mezzo di pagamento</b> usato per l'acquisto (per esempio la stessa carta usata sulla pagina di pagamento Nexi). Se il mezzo usato non permette lo storno, ti chiediamo un IBAN e rimborsiamo con bonifico, senza costi per te.</li>
+        <li>Ricevi un buono acquisto al posto del denaro solo se sei tu a chiederlo espressamente.</li>
+        <li>Se un bonifico torna indietro perché l'IBAN fornito era errato, possiamo addebitare solo le spese bancarie effettivamente sostenute per il nuovo invio, documentate.</li>
+      </ul>
+      <p><b>Reso parziale.</b> Se restituisci solo alcuni articoli dell'ordine, rimborsiamo il prezzo degli articoli resi. Le spese di consegna iniziali restano dovute, perché la consegna degli altri articoli è stata comunque effettuata. Non addebitiamo spese di spedizione aggiuntive anche se il valore degli articoli che tieni scende sotto la soglia di spedizione gratuita.</p>
+
+      <h3>5. Cambio taglia</h3>
+      <p>Il cambio taglia è un servizio di Bazaar che si aggiunge al diritto di recesso e non lo sostituisce.</p>
+      <ul>
+        <li>Puoi chiederlo <b>entro 15 giorni</b> dalla consegna dell'ordine originario, con il tasto <a href="#recedi">Recedi dal contratto</a> (scegliendo "Cambio taglia o colore") o via email, indicando la taglia o il colore che desideri.</li>
+        <li>È <b>gratuito</b> alle stesse condizioni del reso gratuito (consegna in Italia, sconto inferiore al 50%, prima richiesta). Negli altri casi le spese di spedizione sono a carico del cliente.</li>
+        <li>Per il cambio il capo deve avere il cartellino attaccato ed essere integro. Se queste condizioni mancano, puoi comunque esercitare il diritto di recesso descritto al punto 2.</li>
+        <li>I 15 giorni del cambio si contano dalla prima consegna: il capo ricevuto in cambio non fa ripartire il termine del servizio di cambio. Il tuo diritto di recesso di legge resta in ogni caso quello del punto 2.</li>
+        <li>Puoi chiedere un articolo diverso di pari valore, se disponibile. Per i capi acquistati in saldo il valore di riferimento è il prezzo originale. Se il nuovo articolo costa di più, paghi la differenza.</li>
+      </ul>
+
+      <h3>6. Al momento della consegna</h3>
+      <p>Fino alla consegna il rischio di danneggiamento o smarrimento della merce è a carico di Bazaar. Se il pacco è aperto, rotto o manomesso, ti chiediamo di firmare con la dicitura "Riserva di controllo merce" e di scriverci entro 48 ore a <a href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a>, con qualche foto: ci aiuta a risolvere più in fretta con il corriere. Una segnalazione oltre le 48 ore non ti fa perdere i diritti previsti dalla legge.</p>
+
+      <h3>7. Garanzia legale di conformità</h3>
+      <p>Oltre al recesso, tutti i prodotti venduti da Bazaar, compresi quelli in saldo, sono coperti dalla <b>garanzia legale di conformità di 2 anni</b> dalla consegna (artt. 128 e seguenti del Codice del Consumo). Se un capo presenta un difetto, scrivici appena te ne accorgi a <a href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a>: hai diritto alla riparazione o alla sostituzione senza spese e, se non sono possibili, a una riduzione del prezzo o al rimborso. Le spese di spedizione per i capi difettosi sono sempre a carico di Bazaar.</p>
+
+      <h3 id="modulo">8. Modulo tipo di recesso</h3>
+      <div class="modulo-tipo">
+        <p><i>(Compila e restituisci il presente modulo solo se desideri recedere dal contratto.)</i></p>
+        <p>Destinatario: RES S.r.l. (Bazaar dal 1926), Piazza della Chiesa 43/44, 37021 Bosco Chiesanuova (VR), commerciale@ressrl.eu</p>
+        <p>Con la presente io/noi (*) notifico/notifichiamo (*) il recesso dal mio/nostro (*) contratto di vendita dei seguenti beni (*):</p>
+        <p>Ordinato il (*) / ricevuto il (*):</p>
+        <p>Nome del/dei consumatore(i):</p>
+        <p>Indirizzo del/dei consumatore(i):</p>
+        <p>Firma del/dei consumatore(i) (solo se il presente modulo è notificato in versione cartacea):</p>
+        <p>Data:</p>
+        <p class="note">(*) Cancellare la dicitura inutile.</p>
+      </div>
+
+      <h3>9. Riferimenti normativi</h3>
+      <p>D.Lgs. 6 settembre 2005, n. 206 (Codice del Consumo), artt. 49, 52-59 e 128 e seguenti, come modificato dal D.Lgs. 209/2025 in attuazione della Direttiva (UE) 2023/2673 (funzione di recesso online, art. 54-bis, in vigore dal 19 giugno 2026). Le condizioni di questa pagina migliorano i minimi di legge e non limitano in alcun modo i diritti che la legge riconosce al consumatore.</p>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/resi.js"></script>
+</body>
+</html>

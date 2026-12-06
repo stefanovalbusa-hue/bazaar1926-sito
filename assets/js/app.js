@@ -148,6 +148,7 @@ function renderChrome() {
           </ul></div>
           <div><h4>Informazioni</h4><ul>
             <li data-sez="acquisti"><a href="contatti.html#spedizioni">Spedizioni e resi</a></li>
+            <li><a href="resi.html">Resi, cambio taglia e recesso</a></li>
             <li data-sez="giftcard"><a href="gift-card.html">Gift card</a></li>
             <li><a href="registrati.html">Tessera cliente</a></li>
             <li><a href="privacy.html">Privacy e cookie</a></li>
