@@ -23,14 +23,17 @@
   <div id="site-footer"></div>
   <script src="assets/js/app.js"></script>
   <script>
-    // Nexi rimanda qui con ?esito=OK|KO&codTrans=... (l'esito definitivo è quello ricevuto lato server su urlpost)
+    // Nexi rimanda al servizio pagamenti (/nexi/ritorno), che controlla il MAC, registra l'esito e porta qui con ?esito=OK|KO&codTrans=...;
+    // verifica=ko vuol dire che la firma Nexi non tornava: l'ordine NON risulta pagato finche' non lo controlliamo.
     const q = new URLSearchParams(location.search);
     if (q.get("tipo") === "gift") {
-      const okG = q.get("esito") === "OK", ann = q.get("annullato") === "1";
+      const dubbio = q.get("esito") === "OK" && q.get("verifica") === "ko";
+      const okG = q.get("esito") === "OK" && !dubbio, ann = q.get("annullato") === "1";
       document.querySelector(".kicker").textContent = "Gift card";
-      document.getElementById("titolo").textContent = okG ? "Grazie! Pagamento ricevuto" : ann ? "Pagamento annullato" : "Pagamento non riuscito";
+      document.getElementById("titolo").textContent = okG ? "Grazie! Pagamento ricevuto" : dubbio ? "Pagamento in verifica" : ann ? "Pagamento annullato" : "Pagamento non riuscito";
       document.getElementById("msg").textContent = okG
         ? "Il pagamento della Gift card è andato a buon fine (codice " + (q.get("codTrans") || "") + "). Nexi ti manda la ricevuta; noi ti mandiamo la Gift card via email entro un giorno. Per qualsiasi cosa: 045 7050167."
+        : dubbio ? "Stiamo controllando il pagamento (codice " + (q.get("codTrans") || "") + "). Se risulta andato a buon fine ti mandiamo la Gift card via email; per qualsiasi cosa: 045 7050167."
         : ann ? "Hai annullato il pagamento: nessun addebito. Puoi riprovare o pagare in negozio."
         : "Il pagamento non è stato completato e non ti è stato addebitato nulla. Puoi riprovare o pagare in negozio, oppure chiamarci allo 045 7050167.";
       const a = document.querySelector("a.btn.dark"); a.href = "gift-card.html"; a.textContent = "Torna alla Gift card";

@@ -14,7 +14,7 @@ const SHOP = {
   costoSpedizione: 7.9,
   // Pagamento online con Nexi (servizio Cloudflare). Spento finche non arrivano le chiavi Nexi:
   // all attivazione Claude imposta url e attivi:true e aggiorna la CSP di gift-card.html.
-  pagamenti: { url: "", attivi: false },
+  pagamenti: { url: "https://bazaar-pagamenti.stefano-valbusa.workers.dev", attivi: true },
 };
 
 const CART_KEY = "bazaar1926_cart";
