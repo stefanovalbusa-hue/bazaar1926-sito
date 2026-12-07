@@ -95,13 +95,32 @@
     };
   }
   function controlla(d) {
-    if (!Number.isFinite(d.imp) || d.imp < MIN || d.imp > MAX) return "Scegli un importo da 10 € a 1.000 €.";
-    if (d.nome.length < 3) return "Scrivi nome e cognome.";
-    if (!mailOk(d.mail)) return "Controlla l'indirizzo email.";
-    if (d.a === "lui" && !mailOk(d.maildest)) return "Scrivi l'email di chi riceve il regalo.";
-    if (!d.ok) return "Spunta la casella dell'informativa privacy.";
-    return "";
+    if (!Number.isFinite(d.imp) || d.imp < MIN || d.imp > MAX) return { id: "gc-imp", m: "Scegli un importo da 10 € a 1.000 €." };
+    if (d.nome.length < 3) return { id: "gc-nome", m: "Scrivi nome e cognome." };
+    if (!mailOk(d.mail)) return { id: "gc-mail", m: d.mail ? "L'indirizzo email non è completo: deve essere come nome@esempio.it" : "Scrivi il tuo indirizzo email." };
+    if (d.a === "lui" && !mailOk(d.maildest)) return { id: "gc-maildest", m: d.maildest ? "L'email di chi riceve il regalo non è completa: deve essere come nome@esempio.it" : "Scrivi l'email di chi riceve il regalo." };
+    if (!d.ok) return { id: "gc-ok", m: "Spunta la casella dell'informativa privacy." };
+    return null;
   }
+  // l'errore si vede accanto al campo sbagliato: bordo rosso, messaggio sotto, pagina portata li' e cursore nel campo
+  function togliErrori() {
+    form.querySelectorAll(".gc-campo-err").forEach((x) => x.remove());
+    form.querySelectorAll('[aria-invalid="true"]').forEach((x) => { x.removeAttribute("aria-invalid"); x.style.borderColor = ""; x.style.boxShadow = ""; x.style.outline = ""; });
+  }
+  function segnaErrore(e) {
+    togliErrori();
+    const el = $(e.id); if (!el) return;
+    el.setAttribute("aria-invalid", "true");
+    if (el.type === "checkbox") el.style.outline = "3px solid #B23A3A"; else { el.style.borderColor = "#B23A3A"; el.style.boxShadow = "0 0 0 3px rgba(178,58,58,.25)"; }
+    const p = document.createElement("div"); p.className = "gc-campo-err"; p.id = e.id + "-err"; p.setAttribute("role", "alert");
+    p.style.cssText = "color:#B23A3A;font-weight:600;font-size:.9rem;margin-top:4px";
+    p.textContent = e.m; el.setAttribute("aria-describedby", p.id);
+    const dopo = el.closest("label") || el; dopo.insertAdjacentElement("afterend", p);
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setTimeout(() => { try { el.focus({ preventScroll: true }); } catch { el.focus(); } }, 350);
+  }
+  form.addEventListener("input", (ev) => { if (ev.target.getAttribute && ev.target.getAttribute("aria-invalid") === "true") { togliErrori(); err.hidden = true; } });
+  form.addEventListener("change", (ev) => { if (ev.target.getAttribute && ev.target.getAttribute("aria-invalid") === "true") { togliErrori(); err.hidden = true; } });
   function testo(d) {
     const righe = [
       "Buongiorno, vorrei acquistare una Gift card di Bazaar dal 1926.",
@@ -120,9 +139,10 @@
 
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const d = dati(), msg = controlla(d);
-    err.hidden = !msg; err.textContent = msg;
-    if (msg) return;
+    const d = dati(), e1 = controlla(d);
+    togliErrori();
+    err.hidden = !e1; err.textContent = e1 ? e1.m + " Il campo da correggere è evidenziato in rosso." : "";
+    if (e1) { segnaErrore(e1); return; }
     if (modo() === "carta") { pagaConCarta(d); return; }
     const oggetto = "Richiesta Gift card " + euro(d.imp) + " - " + d.nome;
     const corpo = testo(d);
