@@ -224,7 +224,7 @@ async function getSiteStatus() {
   if (_status) return _status;
   // Fuori da Claude (sito statico) non c'è il gestionale: il sito è visibile.
   // Sito pubblicato su bazaar1926.com: online, shop e acquisti spenti finche non si apre la vendita online
-  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: false, acquisti: false, giftcard: true } } });
+  if (!(window.claude && window.claude.use)) return (_status = { managed: true, online: true, editor: false, doc: { sezioni: { shop: true, acquisti: true, giftcard: true } } }); // Shop e acquisti aperti il 07/12/2026 (decisione di Stefano)
   _status = { managed: true, online: false, editor: false, doc: {} };
   try {
     const t = (p) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), 6000))]);

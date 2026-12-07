@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Carrello · Bazaar dal 1926</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://bazaar-pagamenti.stefano-valbusa.workers.dev; form-action 'self' https://ecommerce.nexi.it; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -117,13 +117,14 @@
       pay.disabled = true; pay.textContent = "Reindirizzamento a Nexi...";
       const cliente = Object.fromEntries(new FormData(e.target));
       try {
-        const res = await fetch("/.netlify/functions/nexi-checkout", {
+        if (!SHOP.pagamenti || !SHOP.pagamenti.attivi || !SHOP.pagamenti.url) throw new Error("Il pagamento online non e' attivo in questo momento: chiamaci allo " + SHOP.telefono + ".");
+        const res = await fetch(SHOP.pagamenti.url.replace(/\/$/, "") + "/carrello/checkout", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ cliente, righe: readCart().map(({ sku, taglia, qty }) => ({ sku, taglia, qty })) }),
+          body: JSON.stringify({ cliente, privacy: true, righe: readCart().map(({ sku, taglia, qty }) => ({ sku, taglia, qty })) }),
         });
         const data = await res.json().catch(() => ({}));
-        if (!res.ok || !data.action) throw new Error(data.errore || "Pagamenti non ancora attivi in questa versione di prova.");
+        if (!res.ok || !data.action) throw new Error(data.errore || "Pagamento non disponibile in questo momento, riprova tra poco.");
         // Form auto-inviato verso la pagina di pagamento ospitata da Nexi
         const f = document.createElement("form");
         f.method = "POST"; f.action = data.action;
@@ -132,7 +133,7 @@
         }
         document.body.appendChild(f); f.submit();
       } catch (err) {
-        toast(err instanceof TypeError ? "Pagamenti non ancora attivi in questa versione di prova." : err.message);
+        toast(err instanceof TypeError ? "Connessione al servizio di pagamento non riuscita: riprova tra poco." : err.message);
         pay.disabled = false; pay.textContent = "Paga con Nexi";
       }
     });

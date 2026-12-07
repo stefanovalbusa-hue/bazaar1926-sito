@@ -38,11 +38,13 @@
         : "Il pagamento non è stato completato e non ti è stato addebitato nulla. Puoi riprovare o pagare in negozio, oppure chiamarci allo 045 7050167.";
       const a = document.querySelector("a.btn.dark"); a.href = "gift-card.html"; a.textContent = "Torna alla Gift card";
     } else {
-    const ok = q.get("esito") === "OK";
+    const dubbioO = q.get("esito") === "OK" && q.get("verifica") === "ko";
+    const ok = q.get("esito") === "OK" && !dubbioO;
     const annullato = q.get("annullato") === "1";
-    document.getElementById("titolo").textContent = ok ? "Grazie per il tuo ordine!" : annullato ? "Pagamento annullato" : "Pagamento non riuscito";
+    document.getElementById("titolo").textContent = ok ? "Grazie per il tuo ordine!" : dubbioO ? "Pagamento in verifica" : annullato ? "Pagamento annullato" : "Pagamento non riuscito";
     document.getElementById("msg").textContent = ok
-      ? "Il pagamento è andato a buon fine. Riceverai una email di conferma con il numero d'ordine " + (q.get("codTrans") || "") + "."
+      ? "Il pagamento è andato a buon fine (ordine " + (q.get("codTrans") || "") + "). Nexi ti manda la ricevuta; noi controlliamo che i capi siano pronti e ti scriviamo entro un giorno lavorativo per la spedizione o il ritiro. Per qualsiasi cosa: 045 7050167."
+      : dubbioO ? "Stiamo controllando il pagamento (ordine " + (q.get("codTrans") || "") + "). Ti scriviamo noi appena verificato; per qualsiasi cosa: 045 7050167."
       : annullato ? "Hai annullato il pagamento: il carrello è ancora disponibile."
       : "Il pagamento non è stato completato. Puoi riprovare dal carrello o contattarci al 045 7050167.";
     if (ok) { try { localStorage.removeItem(CART_KEY); } catch {} }
