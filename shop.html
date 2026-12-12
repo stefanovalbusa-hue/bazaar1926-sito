@@ -17,12 +17,12 @@
   <section>
     <div class="wrap">
       <div class="section-title"><span class="kicker">Shop online</span><h2 id="titolo-shop">I nostri prodotti</h2></div>
-      <div class="avviso-selezione">
-        <b>Selezione online.</b> Qui trovi una parte dei nostri capi, oggi soprattutto CMP per outdoor, montagna e tempo libero.
-        In negozio a Bosco Chiesanuova trovi l'intero assortimento e tutte le <a href="marche.html">altre marche</a>.
+      <p class="avviso-selezione"><b>Selezione online</b>, soprattutto CMP. In negozio a Bosco Chiesanuova trovi tutto l'assortimento e le <a href="marche.html">altre marche</a>.</p>
+      <div class="barra-shop">
+        <div class="reparti" id="reparti" role="tablist" aria-label="Reparto"></div>
+        <button type="button" class="btn ghost filtri-btn" id="apri-filtri" aria-expanded="false" aria-controls="pannello-filtri">Filtri e ordina</button>
       </div>
-      <div class="reparti" id="reparti" role="tablist" aria-label="Reparto"></div>
-      <div class="filtri-shop">
+      <div class="filtri-shop" id="pannello-filtri" hidden>
         <label>Categoria<select id="f-cat"></select></label>
         <label>Marca<select id="f-marca"></select></label>
         <label>Taglia<select id="f-taglia"></select></label>
@@ -103,6 +103,9 @@
         if (skuLink) u.set("sku", skuLink);
         history.replaceState(null, "", "shop.html" + (u.toString() ? "?" + u : ""));
       }
+      // in evidenza: prima i capi principali, calze e intimo in fondo
+      const PRIMA = ["Giacche e piumini", "Felpe e pile", "Pantaloni e shorts", "Gilet", "Maglie e maglioni", "Calzature", "T-shirt e polo", "Camicie", "Accessori"];
+      const peso = (c) => { const i = PRIMA.indexOf(c); return i < 0 ? 50 : i; };
       function draw() {
         el("reparti").innerHTML = REPARTI.map((r) => `<button class="chip ${r === st.rep ? "active" : ""}" role="tab" aria-selected="${r === st.rep}" data-r="${esc(r)}">${esc(r)}</button>`).join("");
         el("reparti").querySelectorAll(".chip").forEach((b) => b.onclick = () => { st.rep = b.dataset.r; skuLink = null; draw(); });
@@ -115,12 +118,16 @@
           "nome": (a, b) => a.nome.localeCompare(b.nome),
         }[st.ordina] || ((a, b) => (totalStock(b) > 0) - (totalStock(a) > 0)
           || (repartoDi(b) === st.rep) - (repartoDi(a) === st.rep)
+          || (b.immagine ? 1 : 0) - (a.immagine ? 1 : 0)
+          || peso(a.categoria) - peso(b.categoria)
           || (b.descrizione ? 1 : 0) - (a.descrizione ? 1 : 0));
         const list = filtra().sort(ordina);
         el("titolo-shop").textContent = st.rep === "Tutti" ? "I nostri prodotti" : st.rep === "Calzature" || st.rep === "Outdoor" ? st.rep : "Reparto " + st.rep.toLowerCase();
         el("conteggio").textContent = list.length === 1 ? "1 prodotto" : list.length + " prodotti";
         const attivi = st.rep !== "Tutti" || st.cat || st.marca || st.taglia || st.prezzo || st.q || skuLink;
         el("azzera").hidden = !attivi;
+        const nFiltri = ["cat", "marca", "taglia", "prezzo", "ordina", "q"].filter((k) => st[k]).length;
+        el("apri-filtri").textContent = "Filtri e ordina" + (nFiltri ? " (" + nFiltri + ")" : "");
         el("products").innerHTML = list.length ? list.map(productCard).join("")
           : `<p class="empty">Nessun prodotto con questi filtri. <button type="button" class="link-btn" onclick="document.getElementById('azzera').click()">Azzera i filtri</button> oppure chiamaci allo ${esc(SHOP.telefono)}: in negozio abbiamo molti altri capi.</p>`;
         window.tagliaPreferita = st.taglia;
@@ -129,6 +136,10 @@
       }
       Object.entries(sel).forEach(([k, s]) => s.onchange = () => { st[k] = s.value; skuLink = null; draw(); });
       el("search").oninput = (e) => { st.q = e.target.value; skuLink = null; draw(); };
+      const pannello = el("pannello-filtri"), apri = el("apri-filtri");
+      const mostraFiltri = (si) => { pannello.hidden = !si; apri.setAttribute("aria-expanded", String(si)); apri.classList.toggle("active", si); };
+      apri.onclick = () => mostraFiltri(pannello.hidden);
+      if (st.cat || st.marca || st.taglia || st.prezzo || st.ordina || st.q) mostraFiltri(true);
       el("azzera").onclick = () => { Object.assign(st, { rep: "Tutti", cat: "", marca: "", taglia: "", prezzo: "", ordina: "", q: "" }); skuLink = null; draw(); };
       draw();
       fetch("data/giacenze.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
