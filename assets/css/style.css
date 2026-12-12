@@ -333,3 +333,56 @@ body.off-shop .presto-menu { display: inline; }
 @media (max-width: 800px) { .pn-due { grid-template-columns: 1fr; } .promo-home h2 { font-size: 1.6rem; } }
 .gc-modo { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 8px 0; font-weight: 600; color: var(--verde); }
 .gc-modo label { display: flex; gap: 8px; align-items: center; }
+
+/* ---------- Correzioni del 12/12/2026 (lista Muse) ---------- */
+/* Le ancore (#marche, #storia...) non finiscono più sotto l'intestazione fissa */
+html { scroll-padding-top: 96px; }
+/* Shop: avviso selezione, reparti, filtri */
+.avviso-selezione { background: #fff; border: 1px solid var(--bordo); border-left: 4px solid var(--oro); padding: 12px 16px; margin-bottom: 20px; font-size: .92rem; color: #333; }
+.avviso-selezione a { color: var(--verde); font-weight: 600; }
+.reparti { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.filtri-shop { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)) 1.6fr; gap: 10px; margin-bottom: 8px; }
+.filtri-shop label { display: flex; flex-direction: column; gap: 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--grigio); }
+.filtri-shop select, .filtri-shop .search { padding: 9px 10px; border: 1px solid var(--bordo); border-radius: var(--radius); font: inherit; font-size: .9rem; background: #fff; color: var(--testo); min-width: 0; text-transform: none; letter-spacing: 0; }
+@media (max-width: 900px) { .filtri-shop { grid-template-columns: repeat(2, minmax(0, 1fr)); } .filtri-shop .f-cerca { grid-column: 1 / -1; } }
+.conteggio { font-size: .85rem; color: var(--grigio); margin: 6px 0 18px; }
+.link-btn { background: none; border: 0; color: var(--verde); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
+.product a.img { display: block; }
+.product h3 a { text-decoration: none; }
+.product h3 a:hover { text-decoration: underline; }
+/* Scheda prodotto */
+.briciole { font-size: .85rem; color: var(--grigio); margin-bottom: 18px; }
+.briciole a { color: var(--verde); }
+.scheda { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.scheda-foto .foto-grande { background: #fff; border: 1px solid var(--bordo); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; }
+.scheda-foto .foto-grande img { width: 100%; height: 100%; object-fit: contain; }
+.miniature { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.miniature button { width: 72px; height: 72px; border: 1px solid var(--bordo); background: #fff; padding: 2px; cursor: pointer; }
+.miniature button.on { border-color: var(--verde); }
+.miniature img { width: 100%; height: 100%; object-fit: contain; }
+.scheda-info { border: 0; background: transparent; gap: 10px; }
+.scheda-info h1 { color: var(--verde); font-size: 1.8rem; line-height: 1.25; }
+.scheda-info h2 { color: var(--verde); font-size: 1.15rem; margin-top: 18px; }
+.scheda-info .scegli { font-weight: 600; margin-top: 8px; }
+.scheda-info .btn.add { width: auto; align-self: flex-start; padding-left: 36px; padding-right: 36px; margin-top: 6px; }
+.scheda-servizi { list-style: none; border-top: 1px solid var(--bordo); border-bottom: 1px solid var(--bordo); padding: 12px 0; margin-top: 12px; font-size: .9rem; display: grid; gap: 4px; }
+.scheda-servizi li::before { content: "✓ "; color: var(--verde); font-weight: 700; }
+.scheda-servizi a, .scheda-info p a { color: var(--verde); }
+.caratteristiche { padding-left: 20px; display: grid; gap: 2px; }
+.tab-scroll { overflow-x: auto; }
+.tab-taglie { margin: 12px 0; min-width: 520px; }
+.tab-taglie th { white-space: nowrap; }
+@media (max-width: 800px) { .scheda { grid-template-columns: 1fr; gap: 20px; } .scheda-info h1 { font-size: 1.4rem; } }
+/* Pagine storia e marche */
+.pagina-intro { max-width: 760px; margin: 0 auto 8px; text-align: center; color: #333; }
+.recensioni { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+/* Tasti chiama / WhatsApp sempre visibili su telefono */
+.barra-contatti { display: none; }
+@media (max-width: 800px) {
+  .barra-contatti { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; background: var(--verde); border-top: 2px solid var(--oro); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .barra-contatti a { flex: 1; text-align: center; color: #fff; text-decoration: none; padding: 13px 8px; font-weight: 600; font-size: .95rem; }
+  .barra-contatti a + a { border-left: 1px solid var(--verde-chiaro); }
+  body.con-barra { padding-bottom: 56px; }
+  body.con-barra .toast { bottom: 76px; }
+}
+.titolo-pagina { font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--verde); margin-top: 8px; }

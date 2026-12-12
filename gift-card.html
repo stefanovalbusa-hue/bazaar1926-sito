@@ -34,7 +34,7 @@
       <div class="section-title"><span class="kicker">Come funziona</span><h2>Dalla richiesta alla cassa</h2></div>
       <div class="grid gc-passi">
         <div class="panel"><span class="gc-n">1</span><h3>Scegli</h3><p>Scegli l'importo e scrivi i tuoi dati qui sotto. Se vuoi, aggiungi il nome di chi la riceve e un messaggio.</p></div>
-        <div class="panel"><span class="gc-n">2</span><h3>Paga</h3><p>Paghi subito online con la carta, sulla pagina sicura di Nexi, oppure passi in negozio e paghi in contanti o con la carta.</p></div>
+        <div class="panel"><span class="gc-n">2</span><h3>Paga</h3><p>Paghi subito online con la carta, sulla pagina sicura di Nexi: i dati della carta li vede solo Nexi. Preferisci il negozio? La Gift card la trovi anche alla nostra cassa.</p></div>
         <div class="panel"><span class="gc-n">3</span><h3>Ricevi</h3><p>Appena hai pagato ti mandiamo la Gift card per email, con il codice a barre e i nostri recapiti. Puoi stamparla o inoltrarla.</p></div>
         <div class="panel"><span class="gc-n">4</span><h3>Regala</h3><p>Chi la riceve mostra il codice a barre alla cassa, anche dal telefono, e la spende in una o più volte finché c'è credito.</p></div>
       </div>
@@ -77,23 +77,11 @@
 
         <p class="gc-errore" role="alert" hidden></p>
         <div class="gc-bonus" hidden></div>
-        <div class="gc-pag">Si paga in negozio, in contanti, con bancomat o con carta di credito. <span class="gc-presto">Presto anche online.</span></div>
-        <div class="gc-modo" role="radiogroup" aria-label="Come vuoi pagare" hidden>
-          <label><input type="radio" name="gc-modo" value="carta" checked> Paga ora con carta (pagina sicura Nexi)</label>
-          <label><input type="radio" name="gc-modo" value="negozio"> Pago in negozio</label>
-        </div>
+        <div class="gc-pag">Paghi online con la carta (Visa, Mastercard, Maestro), sulla pagina sicura di Nexi. Preferisci pagare in contanti? Vieni in negozio: la Gift card te la prepariamo alla cassa.</div>
         <div class="gc-riepilogo" aria-live="polite"></div>
-        <button type="submit" class="btn dark gc-invia">Invia la richiesta</button>
-        <p class="note gc-nota-invio">Il tasto apre il tuo programma di posta con la richiesta già scritta: ti basta premere Invia. Ti rispondiamo entro un giorno, poi passi in negozio a pagare (siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00).</p>
+        <button type="submit" class="btn dark gc-invia">Paga con carta</button>
+        <p class="note gc-nota-invio">Ti portiamo sulla pagina di pagamento di Nexi. Appena hai pagato vedi la conferma qui sul sito; la Gift card con il codice a barre ti arriva per email entro un giorno.</p>
       </form>
-
-      <div id="gc-fatto" class="panel gc-fatto" hidden>
-        <h3>Ultimo passo: invia l'email</h3>
-        <p>Si è aperto il tuo programma di posta con la richiesta pronta: controlla e premi <b>Invia</b>.</p>
-        <p>Se non si è aperto niente, copia il testo qui sotto e mandalo a <a id="gc-mailto-link" href="mailto:commerciale@ressrl.eu">commerciale@ressrl.eu</a>, oppure chiamaci allo <a href="tel:+390457050167">045 7050167</a>.</p>
-        <textarea id="gc-testo" rows="12" readonly></textarea>
-        <p><button type="button" class="btn" id="gc-copia">Copia il testo</button> <button type="button" class="btn ghost gc-ghost" id="gc-rifai">Modifica la richiesta</button></p>
-      </div>
 
       <h3 id="condizioni-gift" style="margin-top:40px">Condizioni della Gift card</h3>
       <ul class="gc-cond">

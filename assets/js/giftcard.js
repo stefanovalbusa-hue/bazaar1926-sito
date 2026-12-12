@@ -1,6 +1,6 @@
-/* Bazaar dal 1926, pagina Gift card: richiesta via email (nessun dato salvato sul sito).
-   Il cliente sceglie l'importo, si apre la sua posta con la richiesta pronta per commerciale@ressrl.eu;
-   il cliente paga in negozio (contanti o carta; pagamento online coming soon) e riceve la gift card per email. */
+/* Bazaar dal 1926, pagina Gift card: un solo percorso sul sito, il pagamento con carta su Nexi.
+   Il cliente sceglie l'importo, paga sulla pagina sicura di Nexi e vede la conferma su esito.html;
+   la Gift card gli arriva per email. Chi preferisce i contanti la compra alla cassa del negozio. */
 (function () {
   const IMPORTI = [25, 50, 75, 100, 150, 200];
   const MIN = 10, MAX = 1000;
@@ -16,32 +16,26 @@
   const promoAttiva = () => Date.now() < PROMO.fine;
   const valoreBonus = (v) => (promoAttiva() && PROMO.valori[v]) || 0;
   let scelto = 50;
-  let online = false; // diventa true solo se il servizio pagamenti risponde "attivi"
-  const pagBox = form.querySelector(".gc-modo");
+  const TEL = "045 7050167";
+  const FUORI_SERVIZIO = "Il pagamento online in questo momento non è disponibile. Puoi comprare la Gift card in negozio (aperti tutti i giorni, 9:30-12:30 e 16:00-19:00) oppure chiamarci allo " + TEL + ".";
+  const P = (typeof SHOP !== "undefined" && SHOP.pagamenti) || {};
+  const urlPag = () => (P.attivi && /^https:\/\//.test(P.url || "") ? P.url.replace(/\/$/, "") : "");
   async function controllaOnline() {
-    const P = (typeof SHOP !== "undefined" && SHOP.pagamenti) || {};
-    if (!P.attivi || !/^https:\/\//.test(P.url || "")) return;
-    try {
-      const r = await fetch(P.url.replace(/\/$/, "") + "/stato", { cache: "no-store" });
-      online = r.ok && (await r.json()).attivi === true;
-    } catch { online = false; }
-    if (!online || !pagBox) return;
-    pagBox.hidden = false;
-    form.querySelector(".gc-presto")?.remove();
-    form.querySelector(".gc-pag").textContent = "Puoi pagare subito con la carta, sulla pagina sicura di Nexi, oppure in negozio, in contanti o con carta.";
-    aggiornaTasto(); aggiorna();
+    let ok = false;
+    if (urlPag()) {
+      try { const r = await fetch(urlPag() + "/stato", { cache: "no-store" }); ok = r.ok && (await r.json()).attivi === true; }
+      catch { ok = false; }
+    }
+    if (ok) return;
+    form.querySelector(".gc-pag").textContent = FUORI_SERVIZIO;
+    const btn = form.querySelector(".gc-invia"); btn.disabled = true; btn.textContent = "Pagamento online non disponibile";
+    form.querySelector(".gc-nota-invio")?.remove();
   }
-  const modo = () => (online && form.querySelector('input[name="gc-modo"]:checked')?.value) || "negozio";
-  function aggiornaTasto() {
-    const b = form.querySelector(".gc-invia"), nota = form.querySelector(".gc-nota-invio");
-    if (modo() === "carta") { b.textContent = "Paga ora con carta"; if (nota) nota.textContent = "Ti portiamo sulla pagina di pagamento di Nexi: i dati della carta li vede solo Nexi. Dopo il pagamento ti mandiamo la Gift card per email entro un giorno."; }
-    else { b.textContent = "Invia la richiesta"; if (nota) nota.textContent = "Il tasto apre il tuo programma di posta con la richiesta già scritta: ti basta premere Invia. Ti rispondiamo entro un giorno, poi passi in negozio a pagare (siamo aperti tutti i giorni, festivi compresi, 9:30-12:30 e 16:00-19:00)."; }
-  }
-  form.addEventListener("change", (e) => { if (e.target.name === "gc-modo") { aggiornaTasto(); aggiorna(); } });
   async function pagaConCarta(d) {
     const b = form.querySelector(".gc-invia"); b.disabled = true; b.textContent = "Un attimo...";
     try {
-      const r = await fetch(SHOP.pagamenti.url.replace(/\/$/, "") + "/giftcard/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
+      if (!urlPag()) throw new Error("servizio non configurato");
+      const r = await fetch(urlPag() + "/giftcard/checkout", { method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ importo: d.imp, nome: d.nome, mail: d.mail, tel: d.tel, per: d.per, a: d.a, maildest: d.maildest, msg: d.msg, privacy: d.ok }) });
       const j = await r.json();
       if (!r.ok || !j.action || !j.campi) throw new Error(j.errore || "Pagamento non disponibile");
@@ -49,8 +43,8 @@
       Object.entries(j.campi).forEach(([k, v]) => { const i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = v; f.appendChild(i); });
       document.body.appendChild(f); f.submit();
     } catch (e) {
-      err.hidden = false; err.textContent = "Il pagamento online non è disponibile in questo momento (" + e.message + "). Puoi inviare la richiesta e pagare in negozio.";
-      b.disabled = false; aggiornaTasto();
+      err.hidden = false; err.textContent = "Non siamo riusciti ad aprire la pagina di pagamento (" + e.message + "). Riprova tra qualche minuto, oppure chiamaci allo " + TEL + " o passa in negozio.";
+      b.disabled = false; b.textContent = "Paga con carta";
     }
   }
 
@@ -73,7 +67,7 @@
     riep.textContent = ok ? (vb ? "Paghi " + euro(v) + ", la Gift card vale " + euro(vb) : "Gift card da " + euro(v)) : "";
     bonusBox.hidden = !(promoAttiva() && ok);
     if (!promoAttiva()) { bonusBox.textContent = ""; return; } // nessuna promo attiva: niente testo, nemmeno nascosto
-    const dove = modo() === "carta" ? "pagando entro il 24/12" : "pagamento in negozio entro il 24/12";
+    const dove = "pagando entro il 24/12";
     bonusBox.textContent = vb ? "🎁 Promo di Natale: con " + euro(v) + " la tua Gift card vale " + euro(vb) + " (" + dove + ")."
       : "🎁 Promo di Natale: scegli 50 € (vale 60 €) o 100 € (vale 120 €) e ricevi il 20% in più, " + dove + ".";
   }
@@ -121,43 +115,13 @@
   }
   form.addEventListener("input", (ev) => { if (ev.target.getAttribute && ev.target.getAttribute("aria-invalid") === "true") { togliErrori(); err.hidden = true; } });
   form.addEventListener("change", (ev) => { if (ev.target.getAttribute && ev.target.getAttribute("aria-invalid") === "true") { togliErrori(); err.hidden = true; } });
-  function testo(d) {
-    const righe = [
-      "Buongiorno, vorrei acquistare una Gift card di Bazaar dal 1926.",
-      "",
-      "Importo: " + euro(d.imp) + (valoreBonus(d.imp) ? " (Promo di Natale: la Gift card vale " + euro(valoreBonus(d.imp)) + ")" : ""),
-      "Nome e cognome: " + d.nome,
-      "Email: " + d.mail,
-    ];
-    if (d.tel) righe.push("Telefono: " + d.tel);
-    if (d.per) righe.push("Per chi è: " + d.per);
-    righe.push("Mandare la Gift card a: " + (d.a === "lui" ? d.maildest + " (chi riceve il regalo)" : d.mail + " (a me)"));
-    if (d.msg) righe.push("Messaggio sulla Gift card: " + d.msg);
-    righe.push("", "Passerò in negozio a pagare (contanti o carta). Grazie!", "", "(Richiesta dal sito bazaar1926.com/gift-card.html)");
-    return righe.join("\n");
-  }
-
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const d = dati(), e1 = controlla(d);
     togliErrori();
     err.hidden = !e1; err.textContent = e1 ? e1.m + " Il campo da correggere è evidenziato in rosso." : "";
     if (e1) { segnaErrore(e1); return; }
-    if (modo() === "carta") { pagaConCarta(d); return; }
-    const oggetto = "Richiesta Gift card " + euro(d.imp) + " - " + d.nome;
-    const corpo = testo(d);
-    const href = "mailto:" + SHOP.email + "?subject=" + encodeURIComponent(oggetto) + "&body=" + encodeURIComponent(corpo);
-    $("gc-testo").value = "A: " + SHOP.email + "\nOggetto: " + oggetto + "\n\n" + corpo;
-    $("gc-mailto-link").href = href;
-    form.hidden = true; $("gc-fatto").hidden = false;
-    $("gc-fatto").scrollIntoView({ behavior: "smooth", block: "start" });
-    window.location.href = href;
-  });
-  $("gc-rifai").addEventListener("click", () => { $("gc-fatto").hidden = true; form.hidden = false; });
-  $("gc-copia").addEventListener("click", async () => {
-    const t = $("gc-testo");
-    try { await navigator.clipboard.writeText(t.value); toast("Testo copiato"); }
-    catch { t.select(); toast("Testo selezionato: copialo con Ctrl+C"); }
+    pagaConCarta(d);
   });
   aggiorna();
   controllaOnline();

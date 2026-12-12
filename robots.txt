@@ -1,3 +1,5 @@
 User-agent: *
 Disallow: /carrello.html
 Disallow: /esito.html
+
+Sitemap: https://bazaar1926.com/sitemap.xml

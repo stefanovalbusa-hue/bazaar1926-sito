@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shop · Bazaar dal 1926</title>
-  <meta name="description" content="Acquista online abbigliamento uomo, donna, bambino, outdoor e calzature da Bazaar dal 1926, Bosco Chiesanuova.">
+  <meta name="description" content="Acquista online abbigliamento outdoor uomo, donna e bambino, calzature e accessori da Bazaar dal 1926, Bosco Chiesanuova (Lessinia). Spedizione in tutta Italia o ritiro in negozio.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
@@ -16,11 +16,26 @@
 
   <section>
     <div class="wrap">
-      <div class="section-title"><span class="kicker">Shop online</span><h2>I nostri prodotti</h2></div>
-      <div class="toolbar">
-        <div class="filters" id="filters"></div>
-        <input class="search" id="search" type="search" placeholder="Cerca un prodotto...">
+      <div class="section-title"><span class="kicker">Shop online</span><h2 id="titolo-shop">I nostri prodotti</h2></div>
+      <div class="avviso-selezione">
+        <b>Selezione online.</b> Qui trovi una parte dei nostri capi, oggi soprattutto CMP per outdoor, montagna e tempo libero.
+        In negozio a Bosco Chiesanuova trovi l'intero assortimento e tutte le <a href="marche.html">altre marche</a>.
       </div>
+      <div class="reparti" id="reparti" role="tablist" aria-label="Reparto"></div>
+      <div class="filtri-shop">
+        <label>Categoria<select id="f-cat"></select></label>
+        <label>Marca<select id="f-marca"></select></label>
+        <label>Taglia<select id="f-taglia"></select></label>
+        <label>Prezzo<select id="f-prezzo"></select></label>
+        <label>Ordina<select id="f-ordina">
+          <option value="">In evidenza</option>
+          <option value="prezzo-su">Prezzo crescente</option>
+          <option value="prezzo-giu">Prezzo decrescente</option>
+          <option value="nome">Nome (A-Z)</option>
+        </select></label>
+        <label class="f-cerca">Cerca<input class="search" id="search" type="search" placeholder="es. piumino, Rigel, guanti..."></label>
+      </div>
+      <p class="conteggio"><span id="conteggio"></span> <button type="button" class="link-btn" id="azzera" hidden>Azzera i filtri</button></p>
       <div class="grid cols-4" id="products"></div>
       <p class="note" id="updated" style="text-align:center;margin-top:24px"></p>
     </div>
@@ -31,28 +46,93 @@
   <script>
     (async () => {
       const all = await loadInventory();
-      const cats = ["Tutti", ...new Set(all.map((p) => p.categoria))];
-      let cat = new URLSearchParams(location.search).get("cat") || "Tutti";
-      let q = "";
-      let skuLink = new URLSearchParams(location.search).get("sku");
-      const fEl = document.getElementById("filters");
-      const pEl = document.getElementById("products");
+      const REPARTI = ["Tutti", "Uomo", "Donna", "Bambino", "Outdoor", "Calzature"];
+      const MARCHE_OUTDOOR = new Set(["CMP"]);
+      const FASCE = [["", "Tutti i prezzi"], ["0-30", "Fino a 30 €"], ["30-60", "30 - 60 €"], ["60-100", "60 - 100 €"], ["100-150", "100 - 150 €"], ["150-99999", "Oltre 150 €"]];
+      const taglia = (v) => String(v.taglia).split(" · ")[0].trim();
+      const ordineTaglie = ["XXS", "XS", "S", "M", "M/L", "L", "XL", "XXL", "3XL", "4XL"];
+      const cmpTaglie = (a, b) => {
+        const na = parseFloat(a), nb = parseFloat(b), ia = ordineTaglie.indexOf(a), ib = ordineTaglie.indexOf(b);
+        if (ia >= 0 && ib >= 0) return ia - ib;
+        if (!isNaN(na) && !isNaN(nb)) return na - nb;
+        return (ia >= 0 || !isNaN(na) ? -1 : 1) - (ib >= 0 || !isNaN(nb) ? -1 : 1) || a.localeCompare(b);
+      };
+      const nelReparto = (p, r) => r === "Tutti" ? true
+        : r === "Outdoor" ? MARCHE_OUTDOOR.has(p.marca)
+        : r === "Calzature" ? p.categoria === "Calzature"
+        : r === "Bambino" ? repartoDi(p) === "Bambino"
+        : repartoDi(p) === r || repartoDi(p) === "Unisex";
 
-      function draw() {
-        fEl.innerHTML = cats.map((c) => `<button class="chip ${c === cat ? "active" : ""}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
-        fEl.querySelectorAll(".chip").forEach((b) => b.onclick = () => { cat = b.dataset.c; if (skuLink) { skuLink = null; history.replaceState(null, "", "shop.html"); } draw(); });
-        const list = all
-          .filter((p) => cat === "Tutti" || p.categoria === cat)
+      // Stato iniziale dall'indirizzo (anche i vecchi link ?cat=Uomo della home)
+      const qs = new URLSearchParams(location.search);
+      const st = { rep: "Tutti", cat: qs.get("reparto") ? qs.get("cat") || "" : "", marca: qs.get("marca") || "", taglia: qs.get("taglia") || "", prezzo: qs.get("prezzo") || "", ordina: qs.get("ordina") || "", q: qs.get("q") || "" };
+      const r0 = qs.get("reparto") || qs.get("cat") || "";
+      if (REPARTI.includes(r0)) st.rep = r0; else if (r0 && !st.cat) st.cat = r0;
+      let skuLink = qs.get("sku");
+
+      const el = (id) => document.getElementById(id);
+      const opzioni = (sel, valori, tutti) => { sel.innerHTML = `<option value="">${tutti}</option>` + valori.map((v) => `<option value="${esc(v)}">${esc(v)}</option>`).join(""); };
+      const conPezzi = all.filter((p) => totalStock(p) > 0);
+      opzioni(el("f-cat"), [...new Set(all.map((p) => p.categoria))].sort((a, b) => (a === "Altro") - (b === "Altro") || a.localeCompare(b)), "Tutte le categorie");
+      opzioni(el("f-marca"), [...new Set(all.map((p) => p.marca))].sort(), "Tutte le marche");
+      el("f-prezzo").innerHTML = FASCE.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+      const sel = { cat: el("f-cat"), marca: el("f-marca"), taglia: el("f-taglia"), prezzo: el("f-prezzo"), ordina: el("f-ordina") };
+
+      function filtra(skip) {
+        const [pmin, pmax] = (st.prezzo || "0-99999").split("-").map(Number);
+        const q = st.q.trim().toLowerCase();
+        return all
+          .filter((p) => nelReparto(p, st.rep))
+          .filter((p) => skip === "cat" || !st.cat || p.categoria === st.cat)
+          .filter((p) => !st.marca || p.marca === st.marca)
+          .filter((p) => skip === "taglia" || !st.taglia || p.varianti.some((v) => v.giacenza > 0 && taglia(v) === st.taglia))
+          .filter((p) => p.prezzo >= pmin && p.prezzo <= pmax)
           .filter((p) => !skuLink || p.sku === skuLink)
-          .filter((p) => !q || (p.nome + " " + p.marca).toLowerCase().includes(q))
-          .sort((a, b) => (totalStock(b) > 0) - (totalStock(a) > 0));
-        pEl.innerHTML = list.length ? list.map(productCard).join("") : `<p class="empty">Nessun prodotto trovato.</p>`;
-        bindProductCards(pEl, all);
+          .filter((p) => !q || (p.nome + " " + p.marca + " " + p.categoria + " " + repartoDi(p)).toLowerCase().includes(q));
       }
-      document.getElementById("search").oninput = (e) => { q = e.target.value.trim().toLowerCase(); draw(); };
+      function aggiornaTaglie() {
+        const t = new Set();
+        filtra("taglia").forEach((p) => p.varianti.forEach((v) => { if (v.giacenza > 0) t.add(taglia(v)); }));
+        if (st.taglia) t.add(st.taglia);
+        opzioni(sel.taglia, [...t].sort(cmpTaglie), "Tutte le taglie");
+      }
+      function salvaIndirizzo() {
+        const u = new URLSearchParams();
+        if (st.rep !== "Tutti") u.set("reparto", st.rep);
+        ["cat", "marca", "taglia", "prezzo", "ordina", "q"].forEach((k) => { if (st[k]) u.set(k, st[k]); });
+        if (skuLink) u.set("sku", skuLink);
+        history.replaceState(null, "", "shop.html" + (u.toString() ? "?" + u : ""));
+      }
+      function draw() {
+        el("reparti").innerHTML = REPARTI.map((r) => `<button class="chip ${r === st.rep ? "active" : ""}" role="tab" aria-selected="${r === st.rep}" data-r="${esc(r)}">${esc(r)}</button>`).join("");
+        el("reparti").querySelectorAll(".chip").forEach((b) => b.onclick = () => { st.rep = b.dataset.r; skuLink = null; draw(); });
+        aggiornaTaglie();
+        Object.entries(sel).forEach(([k, s]) => { s.value = st[k]; });
+        if (el("search").value !== st.q) el("search").value = st.q;
+        const ordina = {
+          "prezzo-su": (a, b) => a.prezzo - b.prezzo,
+          "prezzo-giu": (a, b) => b.prezzo - a.prezzo,
+          "nome": (a, b) => a.nome.localeCompare(b.nome),
+        }[st.ordina] || ((a, b) => (totalStock(b) > 0) - (totalStock(a) > 0)
+          || (repartoDi(b) === st.rep) - (repartoDi(a) === st.rep)
+          || (b.descrizione ? 1 : 0) - (a.descrizione ? 1 : 0));
+        const list = filtra().sort(ordina);
+        el("titolo-shop").textContent = st.rep === "Tutti" ? "I nostri prodotti" : st.rep === "Calzature" || st.rep === "Outdoor" ? st.rep : "Reparto " + st.rep.toLowerCase();
+        el("conteggio").textContent = list.length === 1 ? "1 prodotto" : list.length + " prodotti";
+        const attivi = st.rep !== "Tutti" || st.cat || st.marca || st.taglia || st.prezzo || st.q || skuLink;
+        el("azzera").hidden = !attivi;
+        el("products").innerHTML = list.length ? list.map(productCard).join("")
+          : `<p class="empty">Nessun prodotto con questi filtri. <button type="button" class="link-btn" onclick="document.getElementById('azzera').click()">Azzera i filtri</button> oppure chiamaci allo ${esc(SHOP.telefono)}: in negozio abbiamo molti altri capi.</p>`;
+        window.tagliaPreferita = st.taglia;
+        bindProductCards(el("products"), all);
+        salvaIndirizzo();
+      }
+      Object.entries(sel).forEach(([k, s]) => s.onchange = () => { st[k] = s.value; skuLink = null; draw(); });
+      el("search").oninput = (e) => { st.q = e.target.value; skuLink = null; draw(); };
+      el("azzera").onclick = () => { Object.assign(st, { rep: "Tutti", cat: "", marca: "", taglia: "", prezzo: "", ordina: "", q: "" }); skuLink = null; draw(); };
       draw();
       fetch("data/giacenze.json").then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
-        if (d.aggiornato) document.getElementById("updated").textContent = "Disponibilità aggiornata al " + new Date(d.aggiornato).toLocaleDateString("it-IT");
+        if (d.aggiornato) el("updated").textContent = "Disponibilità aggiornata al " + new Date(d.aggiornato).toLocaleDateString("it-IT") + " · " + conPezzi.length + " capi disponibili online";
       });
     })();
   </script>

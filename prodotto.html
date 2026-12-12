@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prodotto · Bazaar dal 1926</title>
+  <meta name="description" content="Scheda prodotto dello shop online di Bazaar dal 1926, Bosco Chiesanuova: descrizione, caratteristiche, taglie disponibili e guida alle taglie.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <section>
+    <div class="wrap">
+      <p class="briciole"><a href="shop.html">Shop</a> <span id="bric-rep"></span></p>
+      <div id="scheda"><p class="empty">Caricamento...</p></div>
+    </div>
+  </section>
+
+  <section class="story" id="guida-taglie">
+    <div class="wrap" style="display:block;max-width:860px">
+      <h2>Guida alle taglie</h2>
+      <p>Ogni marca ha la sua numerazione: sulla scheda trovi le taglie esattamente come sono scritte sul cartellino. I capi CMP da donna vanno di norma dalla 34 alla 50, quelli da uomo dalla 44 alla 60; i capi da bambino sono indicati con l'altezza in centimetri. Se sei tra due taglie o hai un dubbio, chiamaci allo <a href="tel:+390457050167">045 7050167</a>: ti diciamo come veste quel modello. Il cambio taglia entro 15 giorni è gratuito (<a href="resi.html">condizioni</a>).</p>
+      <div class="tab-scroll">
+        <table class="resi-tab tab-taglie">
+          <tr><th>Bambino: altezza (cm)</th><td>98</td><td>104</td><td>110</td><td>116</td><td>128</td><td>140</td><td>152</td><td>164</td><td>176</td></tr>
+          <tr><th>Età indicativa</th><td>3 anni</td><td>4</td><td>5</td><td>6</td><td>8</td><td>10</td><td>12</td><td>14</td><td>16</td></tr>
+        </table>
+      </div>
+      <p class="note">L'età è solo indicativa: conta l'altezza del bambino. Per le calzature vale il numero europeo indicato sulla scheda.</p>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (async () => {
+      const all = await loadInventory();
+      const sku = new URLSearchParams(location.search).get("sku");
+      const p = all.find((x) => x.sku === sku);
+      const box = document.getElementById("scheda");
+      if (!p) {
+        box.innerHTML = `<p class="empty">Questo prodotto non è più disponibile online. <a href="shop.html">Torna allo shop</a> oppure chiamaci allo ${esc(SHOP.telefono)}: potremmo averlo in negozio.</p>`;
+        return;
+      }
+      const rep = repartoDi(p);
+      document.title = p.marca + " " + p.nome + " · Bazaar dal 1926";
+      document.querySelector('meta[name="description"]').setAttribute("content",
+        (p.marca + " " + p.nome + ": " + (p.descrizione || p.categoria + " " + rep.toLowerCase()) ).slice(0, 155));
+      document.getElementById("bric-rep").innerHTML = (rep !== "Unisex" ? ` › <a href="shop.html?reparto=${esc(rep)}">${esc(rep)}</a>` : "")
+        + ` › <a href="shop.html?cat=${encodeURIComponent(p.categoria)}">${esc(p.categoria)}</a>`;
+      const foto = (p.foto && p.foto.length ? p.foto : [p.immagine]).filter(Boolean);
+      const sconto = p.prezzoPieno && p.prezzoPieno > p.prezzo;
+      box.innerHTML = `
+        <div class="scheda">
+          <div class="scheda-foto">
+            <div class="foto-grande">${foto[0] ? `<img id="foto-big" src="${esc(foto[0])}" alt="${esc(p.marca + " " + p.nome)}">` : ""}</div>
+            ${foto.length > 1 ? `<div class="miniature">${foto.map((f, i) => `<button type="button" data-f="${esc(f)}" class="${i ? "" : "on"}"><img src="${esc(f)}" alt="Foto ${i + 1}" loading="lazy"></button>`).join("")}</div>` : ""}
+          </div>
+          <div class="scheda-info product" data-sku="${esc(p.sku)}">
+            <span class="brand">${esc(p.marca)}${rep !== "Unisex" ? " · " + esc(rep) : ""} · ${esc(p.categoria)}</span>
+            <h1>${esc(p.marca)} ${esc(p.nome)}</h1>
+            <span class="price">${euro(p.prezzo)}${sconto ? `<s>${euro(p.prezzoPieno)}</s>` : ""}</span>
+            ${p.colore ? `<p class="note">Colore: ${esc(p.colore)}</p>` : ""}
+            <p class="scegli">Scegli la taglia</p>
+            <div class="taglie-shop" role="radiogroup" aria-label="Taglia">
+              ${p.varianti.map((v) => `<button type="button" role="radio" class="tg ${v.giacenza === 0 ? "esaurita" : ""}" data-t="${esc(v.taglia)}" aria-checked="false" ${v.giacenza === 0 ? "disabled" : ""} title="${titoloPezzi(v.giacenza)}">${esc(v.taglia)}</button>`).join("")}
+            </div>
+            <span class="tg-info"></span>
+            <button class="btn dark add" ${totalStock(p) === 0 ? "disabled" : ""}>Aggiungi al carrello</button>
+            <ul class="scheda-servizi">
+              <li>Spedizione in Italia in ${esc(SHOP.consegna)}, gratuita da ${euro(SHOP.spedizioneGratisDa)} (altrimenti ${euro(SHOP.costoSpedizione)})</li>
+              <li>Ritiro gratuito in negozio a Bosco Chiesanuova</li>
+              <li>Reso e cambio taglia entro 15 giorni: <a href="resi.html">condizioni</a></li>
+              <li><a href="#guida-taglie">Guida alle taglie</a> · dubbi? <a href="tel:${SHOP.telefono.replace(/\s/g, "")}">${esc(SHOP.telefono)}</a></li>
+            </ul>
+            ${p.descrizione ? `<h2>Descrizione</h2><p>${esc(p.descrizione)}</p>` : `<p class="note">Vuoi sapere di più su questo capo (materiale, vestibilità)? Chiamaci o passa in negozio: te lo facciamo vedere.</p>`}
+            ${p.caratteristiche && p.caratteristiche.length ? `<h2>Caratteristiche</h2><ul class="caratteristiche">${[...new Set(p.caratteristiche)].map((c) => `<li>${esc(c)}</li>`).join("")}</ul>` : ""}
+            ${p.codice ? `<p class="note">Codice articolo: ${esc(p.codice)}</p>` : ""}
+          </div>
+        </div>`;
+      box.querySelectorAll(".miniature button").forEach((b) => b.onclick = () => {
+        document.getElementById("foto-big").src = b.dataset.f;
+        box.querySelectorAll(".miniature button").forEach((x) => x.classList.toggle("on", x === b));
+      });
+      bindProductCards(box, all);
+    })();
+  </script>
+</body>
+</html>

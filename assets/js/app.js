@@ -10,6 +10,8 @@ const SHOP = {
   facebook: "https://www.facebook.com/BAZAAR1926/",
   instagram: "https://www.instagram.com/bazaar_abbigliamento_dal_1926/",
   instagramHandle: "@bazaar_abbigliamento_dal_1926",
+  whatsapp: "", // numero WhatsApp del negozio, es. "393401234567": se vuoto il tasto WhatsApp non compare
+  consegna: "2-4 giorni lavorativi", // tempi di consegna indicativi in Italia (da confermare)
   spedizioneGratisDa: 99,
   costoSpedizione: 7.9,
   // Pagamento online con Nexi (servizio Cloudflare). Spento finche non arrivano le chiavi Nexi:
@@ -70,6 +72,16 @@ function stockFor(product, taglia) {
 function totalStock(product) {
   return product.varianti.reduce((s, v) => s + v.giacenza, 0);
 }
+/* Testi di disponibilità con singolare e plurale corretti */
+function testoPezzi(q) {
+  if (q <= 0) return "esaurita";
+  if (q === 1) return "ultimo pezzo";
+  if (q <= 3) return "ultimi " + q + " pezzi";
+  return q + " disponibili";
+}
+const titoloPezzi = (q) => q <= 0 ? "Esaurita" : q === 1 ? "1 disponibile" : q + " disponibili";
+const repartoDi = (p) => p.reparto || "Unisex";
+const linkProdotto = (p) => "prodotto.html?sku=" + encodeURIComponent(p.sku);
 
 /* ---------- Carrello ---------- */
 function addToCart(product, taglia, qty = 1) {
@@ -122,8 +134,8 @@ function renderChrome() {
           ${link("index.html", "Home", "home")}
           <span data-sez="shop">${link("shop.html", "Shop", "shop")}</span>
           <span class="presto-menu"><a href="index.html#presto">Shop <em>coming soon</em></a></span>
-          <span data-sez="storia">${link("index.html#storia", "La nostra storia", "storia")}</span>
-          <a href="index.html#marche">Le marche</a>
+          <span data-sez="storia">${link("storia.html", "La nostra storia", "storia")}</span>
+          ${link("marche.html", "Le marche", "marche")}
           <span data-sez="giftcard">${link("gift-card.html", "Gift card", "giftcard")}</span>
           ${link("registrati.html", "Tessera", "tessera")}
           <span data-sez="contatti">${link("contatti.html", "Contatti", "contatti")}</span>
@@ -159,7 +171,19 @@ function renderChrome() {
         <div class="legal">© ${new Date().getFullYear()} ${SHOP.ragioneSociale} · Bosco Chiesanuova (VR) · P.IVA 03512420237<span data-sez="acquisti"> · Pagamenti sicuri con Nexi</span></div>
       </div></footer>`;
   }
+  barraContatti();
   updateCartCount();
+}
+
+/* Tasti sempre visibili su telefono: chiama e (se c'e' il numero) WhatsApp */
+function barraContatti() {
+  if (document.querySelector(".barra-contatti")) return;
+  const b = document.createElement("div");
+  b.className = "barra-contatti";
+  b.innerHTML = `<a href="tel:${SHOP.telefono.replace(/\s/g, "")}" class="bc-tel">📞 Chiama il negozio</a>`
+    + (SHOP.whatsapp ? `<a href="https://wa.me/${SHOP.whatsapp}" class="bc-wa" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>` : "");
+  document.body.appendChild(b);
+  document.body.classList.add("con-barra");
 }
 
 /* ---------- Card prodotto ---------- */
@@ -170,16 +194,17 @@ function productCard(p) {
   const badge = p.prezzoPieno && p.prezzoPieno > p.prezzo ? `<span class="badge">-${Math.round((1 - p.prezzo / p.prezzoPieno) * 100)}%</span>`
     : p.novita ? `<span class="badge">NOVITÀ</span>` : "";
   const stockCls = tot === 0 ? "out" : tot <= 3 ? "low" : "ok";
-  const stockTxt = tot === 0 ? "Esaurito" : tot <= 3 ? "Ultimi pezzi" : "Disponibile";
+  const stockTxt = tot === 0 ? "Esaurito" : tot === 1 ? "Ultimo pezzo" : tot <= 3 ? "Ultimi pezzi" : "Disponibile";
+  const rep = repartoDi(p), etRep = rep === "Unisex" ? "" : " · " + rep;
   return `
     <article class="product" data-sku="${esc(p.sku)}">
-      <div class="img">${badge}${img}</div>
+      <a class="img" href="${linkProdotto(p)}">${badge}${img}</a>
       <div class="body">
-        <span class="brand">${esc(p.marca)} · ${esc(p.categoria)}</span>
-        <h3>${esc(p.nome)}</h3>
+        <span class="brand">${esc(p.marca)}${esc(etRep)} · ${esc(p.categoria)}</span>
+        <h3><a href="${linkProdotto(p)}">${esc(p.nome)}</a></h3>
         <span class="price">${euro(p.prezzo)}${p.prezzoPieno && p.prezzoPieno > p.prezzo ? `<s>${euro(p.prezzoPieno)}</s>` : ""}</span>
         <div class="taglie-shop" role="radiogroup" aria-label="Taglia">
-          ${p.varianti.map((v, i) => `<button type="button" role="radio" class="tg ${v.giacenza === 0 ? "esaurita" : ""}" data-t="${esc(v.taglia)}" aria-checked="false" ${v.giacenza === 0 ? "disabled" : ""} title="${v.giacenza === 0 ? "Esaurita" : v.giacenza + " disponibili"}">${esc(v.taglia)}</button>`).join("")}
+          ${p.varianti.map((v, i) => `<button type="button" role="radio" class="tg ${v.giacenza === 0 ? "esaurita" : ""}" data-t="${esc(v.taglia)}" aria-checked="false" ${v.giacenza === 0 ? "disabled" : ""} title="${titoloPezzi(v.giacenza)}">${esc(v.taglia)}</button>`).join("")}
         </div>
         <span class="tg-info"></span>
         <span class="stock ${stockCls}">● ${stockTxt}</span>
@@ -194,10 +219,11 @@ function bindProductCards(container, products) {
     const scegli = (b) => {
       card.querySelectorAll(".tg").forEach((x) => x.setAttribute("aria-checked", x === b ? "true" : "false"));
       const q = stockFor(p, b.dataset.t);
-      info.textContent = "Taglia " + b.dataset.t + ": " + (q <= 3 ? "ultimi " + q + " pezzi" : q + " disponibili");
+      info.textContent = "Taglia " + b.dataset.t + ": " + testoPezzi(q);
     };
     card.querySelectorAll(".tg:not([disabled])").forEach((b) => b.addEventListener("click", () => scegli(b)));
-    const prima = card.querySelector(".tg:not([disabled])");
+    const pref = window.tagliaPreferita ? [...card.querySelectorAll(".tg:not([disabled])")].find((x) => x.dataset.t.split(" · ")[0] === window.tagliaPreferita) : null;
+    const prima = pref || card.querySelector(".tg:not([disabled])");
     if (prima) scegli(prima);
     const btn = card.querySelector(".add");
     if (btn) btn.addEventListener("click", () => {
