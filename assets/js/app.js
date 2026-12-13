@@ -10,7 +10,8 @@ const SHOP = {
   facebook: "https://www.facebook.com/BAZAAR1926/",
   instagram: "https://www.instagram.com/bazaar_abbigliamento_dal_1926/",
   instagramHandle: "@bazaar_abbigliamento_dal_1926",
-  whatsapp: "", // numero WhatsApp del negozio, es. "393401234567": se vuoto il tasto WhatsApp non compare
+  whatsapp: "393513601926", // numero WhatsApp del negozio (+39 351 3601926): se vuoto il tasto WhatsApp non compare
+  whatsappVisto: "+39 351 3601926",
   consegna: "2-4 giorni lavorativi", // tempi di consegna indicativi in Italia (da confermare)
   spedizioneGratisDa: 99,
   costoSpedizione: 7.9,
@@ -154,6 +155,7 @@ function renderChrome() {
           <div><h4>Negozio</h4><p>${SHOP.indirizzo}<br>${SHOP.orari}</p></div>
           <div><h4>Contatti</h4><ul>
             <li><a href="tel:${SHOP.telefono.replace(/\s/g, "")}">${SHOP.telefono}</a></li>
+            ${SHOP.whatsapp ? `<li><a href="https://wa.me/${SHOP.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp: ${SHOP.whatsappVisto}</a></li>` : ""}
             <li><a href="mailto:${SHOP.email}">${SHOP.email}</a></li>
             <li><a href="${SHOP.facebook}" target="_blank" rel="noopener noreferrer">Facebook: Bazaar dal 1926 Bosco Chiesanuova</a></li>
             <li><a href="${SHOP.instagram}" target="_blank" rel="noopener noreferrer">Instagram: ${SHOP.instagramHandle}</a></li>
