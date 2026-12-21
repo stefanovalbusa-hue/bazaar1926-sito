@@ -152,7 +152,7 @@ function renderChrome() {
       <footer class="site"><div class="wrap">
         <div class="grid">
           <div><h4>Bazaar dal 1926</h4><p>Abbigliamento della famiglia Valbusa dal 1926: uomo, donna, bambino, outdoor e calzature nel cuore della Lessinia.</p></div>
-          <div><h4>Negozio</h4><p>${SHOP.indirizzo}<br>${SHOP.orari}</p></div>
+          <div><h4>Negozio</h4><p data-orari>${SHOP.indirizzo}<br>${SHOP.orari}</p></div>
           <div><h4>Contatti</h4><ul>
             <li><a href="tel:${SHOP.telefono.replace(/\s/g, "")}">${SHOP.telefono}</a></li>
             ${SHOP.whatsapp ? `<li><a href="https://wa.me/${SHOP.whatsapp}" target="_blank" rel="noopener noreferrer">WhatsApp: ${SHOP.whatsappVisto}</a></li>` : ""}

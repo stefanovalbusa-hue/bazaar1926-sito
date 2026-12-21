@@ -400,3 +400,24 @@ html { scroll-padding-top: 96px; }
   .barra-shop .reparti .chip { flex: 0 0 auto; }
   .filtri-btn { width: 100%; }
 }
+
+/* Chiusura di Natale 2026 (assets/js/natale.js) */
+.natale-nota { display: block; margin-top: 6px; }
+dialog.natale { margin: auto; padding: 0; width: min(440px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; border: 2px solid var(--oro); border-radius: 10px; background: var(--verde-scuro); color: #fff; }
+dialog.natale::backdrop { background: rgba(5,44,23,.72); }
+dialog.natale[open] { animation: natale-entra .35s ease-out; }
+@keyframes natale-entra { from { opacity: 0; transform: translateY(16px); } }
+@media (prefers-reduced-motion: reduce) { dialog.natale[open] { animation: none; } }
+.natale-foto { width: 100%; height: 190px; object-fit: cover; object-position: 50% 12%; border-bottom: 2px solid var(--oro); }
+.natale-x { position: sticky; top: 10px; z-index: 1; display: block; margin: 10px 10px -54px auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--oro); background: var(--verde-scuro); color: #fff; font: 1.6rem/1 system-ui, sans-serif; cursor: pointer; }
+.natale-x:hover { background: var(--verde-chiaro); }
+.natale-x:focus-visible, .natale .btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.natale-corpo { padding: 20px 24px 22px; text-align: center; text-wrap: balance; }
+.natale-corpo h2 { font-size: 1.75rem; margin: 4px 0 10px; outline: none; }
+.natale-sopra { color: var(--oro-chiaro); font-weight: 600; font-size: 1.05rem; }
+.natale-orari { display: grid; gap: 2px; margin: 16px 0; padding: 12px 14px; background: var(--crema); color: var(--testo); border-radius: var(--radius); }
+.natale-orari b { color: var(--verde); font-size: 1.05rem; }
+.natale-chiuso { margin-top: 6px; font-size: .92rem; }
+.natale-tasti { display: grid; gap: 10px; }
+.natale-dove { margin-top: 14px; font-size: .88rem; opacity: .85; }
+@media (max-height: 700px) { .natale-foto { height: 120px; } }
