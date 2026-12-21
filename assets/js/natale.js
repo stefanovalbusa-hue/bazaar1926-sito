@@ -62,6 +62,7 @@
     d.querySelector(".natale-x").addEventListener("click", () => d.close());
     d.addEventListener("click", (e) => { if (e.target === d) d.close(); }); // clic fuori dal riquadro
     d.addEventListener("close", () => d.remove());
+    window.addEventListener("pagehide", () => d.remove(), { once: true }); // tornando indietro non deve riapparire
     return d;
   }
 
