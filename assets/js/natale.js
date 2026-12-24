@@ -8,7 +8,7 @@
   const GIORNO = 24 * 60 * 60 * 1000;
   const RITARDO_APERTURA = 900;
   const PAGINE = ["home", "shop", "storia", "marche", "contatti"]; // mai durante carrello, pagamento o moduli
-  const MAPPA = "https://www.google.com/maps/search/?api=1&query=Piazza+della+Chiesa+43+Bosco+Chiesanuova";
+  const MAPPA = "https://www.google.com/maps/search/?api=1&query=Piazza+della+Chiesa+43%2F44+Bosco+Chiesanuova";
 
   function contoAllaRovescia(adesso) {
     const giorni = Math.ceil((NATALE - adesso) / GIORNO);
