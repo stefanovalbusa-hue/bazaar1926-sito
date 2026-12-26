@@ -421,3 +421,21 @@ dialog.natale[open] { animation: natale-entra .35s ease-out; }
 .natale-tasti { display: grid; gap: 10px; }
 .natale-dove { margin-top: 14px; font-size: .88rem; opacity: .85; }
 @media (max-height: 700px) { .natale-foto { height: 120px; } }
+
+/* Post di Instagram e Facebook in home (26/12/2026) */
+.social { border-bottom: 1px solid var(--bordo); }
+.social-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+.social-post { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--bordo); border-radius: var(--radius); overflow: hidden; }
+.social-foto { position: relative; display: block; aspect-ratio: 4/5; background: var(--verde); }
+.social-foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.social-foto.senza img { object-fit: contain; padding: 18%; }
+.social-video { position: absolute; top: 10px; right: 10px; background: var(--verde-scuro); color: var(--oro-chiaro); font-size: .72rem; padding: 3px 9px; border-radius: 99px; }
+.social-testo { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.social-testo time { color: var(--grigio); font-size: .78rem; }
+.social-testo p { font-size: .9rem; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.social-link { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .84rem; font-weight: 600; color: var(--verde); }
+.social-link a { padding: 6px 0; }
+.social-altri { text-align: center; }
+.social-altri .btn { margin-top: 28px; }
+@media (max-width: 1000px) { .social-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .social-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .social-testo { padding: 10px; } }

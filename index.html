@@ -7,7 +7,7 @@
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261221n">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261226s">
 </head>
 <body>
   <div id="site-header"></div>
@@ -38,20 +38,6 @@
     </div>
   </section>
 
-  <section data-sez="shop">
-    <div class="wrap">
-      <div class="section-title"><span class="kicker">Le collezioni</span><h2>Cosa trovi da Bazaar</h2></div>
-      <div class="grid cols-3">
-        <a class="cat-card" href="shop.html?reparto=Uomo"><span class="num">01</span><h3>Uomo</h3><p>Maglieria, camicie e pantaloni casual di qualità.</p></a>
-        <a class="cat-card" href="shop.html?reparto=Donna"><span class="num">02</span><h3>Donna</h3><p>Capi casual per ogni stagione, dalla città alla montagna.</p></a>
-        <a class="cat-card" href="shop.html?reparto=Bambino"><span class="num">03</span><h3>Bambino</h3><p>Un reparto dedicato ai più piccoli.</p></a>
-        <a class="cat-card" href="shop.html?reparto=Outdoor"><span class="num">04</span><h3>Outdoor</h3><p>Abbigliamento tecnico per vivere la Lessinia in ogni stagione.</p></a>
-        <a class="cat-card" href="shop.html?reparto=Calzature"><span class="num">05</span><h3>Calzature</h3><p>Scarpe e scarponi per il tempo libero e l'escursione.</p></a>
-        <a class="cat-card" href="shop.html"><span class="num">06</span><h3>Tutto lo shop</h3><p>Disponibilità aggiornata in tempo reale con il negozio.</p></a>
-      </div>
-    </div>
-  </section>
-
   <section class="story" id="storia" data-sez="storia">
     <div class="wrap">
       <div class="photo">
@@ -66,6 +52,18 @@
         <p>Tutto è iniziato a Bosco Chiesanuova, in Piazza della Chiesa, con lo zio Serafino e il suo "Bazar Veneziano". Da allora quattro generazioni della famiglia Valbusa hanno fatto crescere la piccola merceria fino al negozio di oggi.</p>
         <p>Grazie a ogni cliente che in questi 100 anni ci ha scelto, generazione dopo generazione.</p>
         <a href="storia.html" class="btn dark">Leggi la nostra storia</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="social" id="social">
+    <div class="wrap">
+      <div class="section-title"><span class="kicker">Instagram e Facebook</span><h2>Dai nostri social</h2></div>
+      <div class="social-griglia" id="social-griglia"></div>
+      <p class="social-altri"><button type="button" class="btn dark" id="social-altri" hidden>Mostra altri post</button></p>
+      <div class="social-row">
+        <a class="btn ghost" style="color:var(--verde);border-color:var(--verde)" href="https://www.instagram.com/bazaar_abbigliamento_dal_1926/" target="_blank" rel="noopener noreferrer">Instagram @bazaar_abbigliamento_dal_1926</a>
+        <a class="btn ghost" style="color:var(--verde);border-color:var(--verde)" href="https://www.facebook.com/BAZAAR1926/" target="_blank" rel="noopener noreferrer">Facebook Bazaar dal 1926</a>
       </div>
     </div>
   </section>
@@ -111,10 +109,28 @@
           </div>
         </article>
       </div>
-      <div class="social-row">
-        <a class="btn ghost" style="color:var(--verde);border-color:var(--verde)" href="https://www.instagram.com/bazaar_abbigliamento_dal_1926/" target="_blank" rel="noopener noreferrer">Instagram @bazaar_abbigliamento_dal_1926</a>
-        <a class="btn ghost" style="color:var(--verde);border-color:var(--verde)" href="https://www.facebook.com/BAZAAR1926/" target="_blank" rel="noopener noreferrer">Facebook Bazaar dal 1926</a>
+    </div>
+  </section>
+
+  <section data-sez="shop">
+    <div class="wrap">
+      <div class="section-title"><span class="kicker">Le collezioni</span><h2>Cosa trovi da Bazaar</h2></div>
+      <div class="grid cols-3">
+        <a class="cat-card" href="shop.html?reparto=Uomo"><span class="num">01</span><h3>Uomo</h3><p>Maglieria, camicie e pantaloni casual di qualità.</p></a>
+        <a class="cat-card" href="shop.html?reparto=Donna"><span class="num">02</span><h3>Donna</h3><p>Capi casual per ogni stagione, dalla città alla montagna.</p></a>
+        <a class="cat-card" href="shop.html?reparto=Bambino"><span class="num">03</span><h3>Bambino</h3><p>Un reparto dedicato ai più piccoli.</p></a>
+        <a class="cat-card" href="shop.html?reparto=Outdoor"><span class="num">04</span><h3>Outdoor</h3><p>Abbigliamento tecnico per vivere la Lessinia in ogni stagione.</p></a>
+        <a class="cat-card" href="shop.html?reparto=Calzature"><span class="num">05</span><h3>Calzature</h3><p>Scarpe e scarponi per il tempo libero e l'escursione.</p></a>
+        <a class="cat-card" href="shop.html"><span class="num">06</span><h3>Tutto lo shop</h3><p>Disponibilità aggiornata in tempo reale con il negozio.</p></a>
       </div>
+    </div>
+  </section>
+
+  <section data-sez="shop">
+    <div class="wrap">
+      <div class="section-title"><span class="kicker">In evidenza</span><h2>Dallo shop online</h2></div>
+      <div class="grid cols-4" id="featured"></div>
+      <p style="text-align:center;margin-top:32px"><a href="shop.html" class="btn dark" data-sez="shop">Vedi tutti i prodotti</a></p>
     </div>
   </section>
 
@@ -174,16 +190,9 @@
   </section>
 
   
-  <section data-sez="shop">
-    <div class="wrap">
-      <div class="section-title"><span class="kicker">In evidenza</span><h2>Dallo shop online</h2></div>
-      <div class="grid cols-4" id="featured"></div>
-      <p style="text-align:center;margin-top:32px"><a href="shop.html" class="btn dark" data-sez="shop">Vedi tutti i prodotti</a></p>
-    </div>
-  </section>
-
   <div id="site-footer"></div>
   <script src="assets/js/app.js?v=20261221n"></script>
+  <script src="assets/js/social.js?v=20261226s"></script>
   <script src="assets/js/natale.js?v=20261224a"></script>
   <script>
     loadInventory().then((all) => {
