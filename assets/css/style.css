@@ -439,3 +439,23 @@ dialog.natale[open] { animation: natale-entra .35s ease-out; }
 .social-altri .btn { margin-top: 28px; }
 @media (max-width: 1000px) { .social-griglia { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 800px) { .social-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .social-testo { padding: 10px; } }
+
+/* Riconoscimento del Comune per i 100 anni (29/12/2026) */
+.hero .hero-notizia { display: inline-block; margin: 0 0 24px; padding: 8px 4px; color: var(--oro-chiaro); font-family: "Playfair Display", Georgia, serif; font-size: 1.1rem; text-underline-offset: 5px; }
+.riconoscimento { background: var(--verde); color: #fff; border-top: 2px solid var(--oro); border-bottom: 2px solid var(--oro); scroll-margin-top: 72px; }
+.riconoscimento .wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: center; }
+.riconoscimento .kicker { color: var(--oro); font-size: .9rem; font-weight: 600; }
+.riconoscimento h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin: 8px 0 18px; text-wrap: balance; }
+.riconoscimento p { margin-bottom: 14px; }
+.riconoscimento blockquote { margin: 22px 0 26px; font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; line-height: 1.5; color: var(--oro-chiaro); }
+.riconoscimento cite { display: block; margin-top: 8px; font: normal .88rem/1.5 "Inter", system-ui, sans-serif; color: #fff; }
+.riconoscimento figure { background: #f1ead8; padding: 10px; border: 1px solid var(--oro); }
+.riconoscimento figure img { width: 100%; height: auto; }
+.riconoscimento figcaption { font-family: "Playfair Display", Georgia, serif; color: var(--verde); text-align: center; padding: 10px 4px 2px; }
+.riconoscimento .foto { display: grid; gap: 20px; }
+.riconoscimento .firma { font-family: "Playfair Display", Georgia, serif; font-size: 1.2rem; color: var(--oro-chiaro); }
+@media (max-width: 800px) {
+  .riconoscimento { padding: 56px 0; }
+  .riconoscimento .wrap { grid-template-columns: 1fr; gap: 26px; }
+  .riconoscimento .wrap > figure { order: -1; }
+}
